@@ -1,13 +1,13 @@
-<!-- 最後更新：2026-12-11 03:23（台北時間） -->
+<!-- 最後更新：2026-12-11 04:03（台北時間） -->
 <!-- 誰幫忙的：網站小柏 -->
-<!-- 修改摘要：正式版：改成 bento 磚塊卡片格，按類型分區，黏頂搜尋列＋收合篩選＋類別跳轉。 -->
+<!-- 修改摘要：v3 第二輪：沿用搜尋、篩選與分類跳轉結構，搭配小卡片與手機跳轉列排版。 -->
 <!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>網站資源 Dashboard</title>
-  <meta name="description" content="柏文收集的做網站資源：skill、靈感網站、工具軟體、服務平台，一塊一塊排好。">
+  <meta name="description" content="柏文收集的做網站資源：skill、靈感網站、工具軟體、服務平台，一張一張小卡排好。">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
@@ -19,6 +19,7 @@
     <symbol id="i-block" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="11" width="7" height="7" rx="2" fill="currentColor"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="2.25" fill="currentColor"/><rect x="5.5" y="10" width="13" height="4.5" rx="2.25" fill="currentColor"/><rect x="8" y="16" width="8" height="4.5" rx="2.25" fill="currentColor"/></symbol>
     <symbol id="i-dashed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3.4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 12 12"><path d="M6 .8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9 2.8 10.7l.6-3.6L.8 4.6l3.6-.5Z" fill="currentColor"/></symbol>
     <symbol id="s-full" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/></symbol>
     <symbol id="s-half" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 1.75a4.25 4.25 0 0 0 0 8.5Z" fill="currentColor"/></symbol>
     <symbol id="s-ring" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
@@ -31,7 +32,7 @@
   <header class="top container">
     <div class="top__head">
       <h1>網站資源 Dashboard</h1>
-      <p class="top__lead">柏文收集的做網站資源，哪些在用、哪些只是參考，一塊一塊排好。</p>
+      <p class="top__lead">柏文收集的做網站資源，哪些在用、哪些只是參考，一張一張小卡排好。</p>
     </div>
     <div class="top__tally" id="tally" hidden>
       <p class="top__total"><span class="top__figure num" id="total-count"></span><span class="top__unit">項資源</span></p>
@@ -84,7 +85,7 @@
 
     <div class="state" id="state-loading">
       <p class="state__title">正在讀取資料</p>
-      <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
 
     <div class="state" id="state-message" hidden>

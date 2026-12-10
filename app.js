@@ -1,11 +1,11 @@
-// 最後更新：2026-12-11 03:23（台北時間）
+// 最後更新：2026-12-11 04:03（台北時間）
 // 誰幫忙的：網站小柏
-// 修改摘要：正式版：讀 resources.json，按類型分區、按狀態決定卡片大小，自動排成 bento 磚；搜尋、篩選、跳轉、網址同步。
+// 修改摘要：v3 第二輪：區塊內有圖卡優先，載圖失敗改用類別圖示，星星接在名稱尾端。
 
 (() => {
   'use strict';
 
-  // 類型與狀態的「長相」。這裡只定義順序、色標、圖示、卡片大小；有哪些項目、各有幾個，全部從資料算。
+  // 類型與狀態的「長相」。這裡只定義順序、色標、圖示；有哪些項目、各有幾個，全部從資料算。
   const TYPE_ORDER = ['skill', '靈感網站', '工具軟體', '服務平台'];
   const TYPE_LOOK = {
     'skill': { tone: 'violet', icon: 'i-diamond' },
@@ -16,12 +16,18 @@
   const UNKNOWN_TYPE_LOOK = { tone: 'neutral', icon: 'i-dashed' };
   const STATUS_ORDER = ['已安裝在用', '還沒裝待評估', '參考用', '不建議裝'];
   const STATUS_LOOK = {
-    '已安裝在用': { size: 'l', mark: 's-full' },
-    '還沒裝待評估': { size: 'm', mark: 's-half' },
-    '參考用': { size: 's', mark: 's-ring' },
-    '不建議裝': { size: 's', mark: 's-cross', dim: true },
+    '已安裝在用': { mark: 's-full' },
+    '還沒裝待評估': { mark: 's-half' },
+    '參考用': { mark: 's-ring' },
+    '不建議裝': { mark: 's-cross', dim: true },
   };
-  const UNKNOWN_STATUS_LOOK = { size: 's', mark: 's-square' };
+  const UNKNOWN_STATUS_LOOK = { mark: 's-square' };
+  // 圖片的 width／height 屬性，先佔好位置，圖載進來版面才不會跳
+  const BANNER_BOX = [480, 200];
+  const LOGO_BOX = [40, 40];
+  const GLUE_STARS_MAX = 11;
+  // 名稱超過這個長度（中日韓字算 2）就截成幾行，完整名稱放進「更多」
+  const LONG_NAME = 90;
   const NO_TYPE = '未分類';
   const NO_STATUS = '未標示狀態';
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -37,8 +43,8 @@
   };
 
   const state = { q: '', type: '', status: '' };
-  let cards = [];      // { item, el, typeKey, statusKey, size, hay, compact, long, more }
-  let sections = [];   // { type, el, grid, heading, count, chip, chipCount, cards }
+  let cards = [];      // { item, el, typeKey, statusKey, hay }
+  let sections = [];   // { type, el, heading, count, chip, chipCount, cards }
   let typeOpts = [];   // { value, el, count }
   let statusOpts = [];
   let stateActionFn = null;
@@ -49,6 +55,7 @@
   const text = (v) => (typeof v === 'string' ? v.trim() : (typeof v === 'number' && Number.isFinite(v) ? String(v) : ''));
   // 全形轉半形、大寫轉小寫，搜尋時兩邊都先過這一關
   const norm = (s) => s.normalize('NFKC').toLowerCase();
+
   // 粗估文字佔的寬度：中日韓字算 2，其他算 1
   const units = (s) => { let n = 0; for (const ch of s) n += ch.codePointAt(0) > 0x2e7f ? 2 : 1; return n; };
 
@@ -71,8 +78,8 @@
     return svg;
   }
 
-  const typeLook = (type) => TYPE_LOOK[type] || UNKNOWN_TYPE_LOOK;
-  const statusLook = (status) => STATUS_LOOK[status] || UNKNOWN_STATUS_LOOK;
+  const typeLook = (type) => Object.hasOwn(TYPE_LOOK, type) ? TYPE_LOOK[type] : UNKNOWN_TYPE_LOOK;
+  const statusLook = (status) => Object.hasOwn(STATUS_LOOK, status) ? STATUS_LOOK[status] : UNKNOWN_STATUS_LOOK;
 
   function orderIndex(order, value) {
     const i = order.indexOf(value);
@@ -94,10 +101,15 @@
     }
   }
 
-  function urlLabel(u) {
-    let path = u.pathname.replace(/\/+$/, '');
-    try { path = decodeURI(path); } catch (err) { /* 解不開就照原樣 */ }
-    return u.hostname.replace(/^www\./, '') + path + u.search;
+  // 圖片只收同一個網站底下的相對路徑，別的網域一律不載
+  function imageSrc(raw) {
+    if (!raw || raw.startsWith('/') || raw.startsWith('\\')) return '';
+    try {
+      const u = new URL(raw, document.baseURI);
+      return u.origin === location.origin ? u.href : '';
+    } catch (err) {
+      return '';
+    }
   }
 
   function starsText(v) {
@@ -199,7 +211,7 @@
       heading.id = 'sec-h-' + i;
       heading.tabIndex = -1;
       const count = el('span', 'sec__count num');
-      head.append(icon(look.icon, 28), heading, count);
+      head.append(icon(look.icon, 24), heading, count);
       sec.setAttribute('aria-labelledby', heading.id);
       const grid = el('div', 'grid');
       sec.append(head, grid);
@@ -213,9 +225,11 @@
       chip.addEventListener('click', () => jumpTo(sec, heading));
       els.jumpTrack.append(chip);
 
+      // 有圖的先排，兩組各自保留狀態優先順序；同狀態沿用原始資料順序。
       const own = cards.filter((c) => c.typeKey === type);
-      own.forEach((c) => { c.el.dataset.tone = look.tone; c.iconSlot.replaceWith(icon(look.icon, c.size === 'l' ? 24 : 20)); });
-      return { type, el: sec, grid, heading, count, chip, chipCount, cards: own };
+      own.sort((a, b) => (Number(b.hasImage) - Number(a.hasImage)) || (orderIndex(STATUS_ORDER, a.statusKey) - orderIndex(STATUS_ORDER, b.statusKey)));
+      grid.append(...own.map((c) => c.el));
+      return { type, el: sec, heading, count, chip, chipCount, cards: own };
     });
 
     // 篩選選項
@@ -246,22 +260,46 @@
     return opts;
   }
 
-  // 大卡夠寬時直接攤開「更多」（來源、提醒），窄的時候收起來讓卡片短一點
-  const wideWatch = new ResizeObserver((entries) => {
-    entries.forEach((entry) => {
-      const wide = entry.contentRect.width >= 400;
-      const card = entry.target;
-      if ((card.dataset.wide === 'true') === wide) return;
-      card.dataset.wide = String(wide);
-      const more = card.querySelector('.more');
-      if (more) more.open = wide;
-    });
-  });
-
-  function fact(label, value, className) {
-    const row = el('div', className || '');
+  function fact(label, value) {
+    const row = el('div');
     row.append(el('dt', '', label), el('dd', '', value));
     return row;
+  }
+
+  // 圖片：橫幅圖是卡片頂部一條扁帶；小標誌放在名稱左邊。
+  // 沒圖、圖壞了就在名稱旁放類別圖示。
+  function addMedia(item, look, card, head) {
+    const mark = el('span', 'card__mark');
+    const useIcon = () => {
+      delete mark.dataset.kind;
+      mark.replaceChildren(icon(look.icon, 22));
+      if (!mark.parentNode) head.prepend(mark);
+    };
+    const src = imageSrc(text(item.image));
+    if (!src) { useIcon(); return false; }
+    const kind = text(item.imageKind);
+    const box = kind === 'logo' ? LOGO_BOX : BANNER_BOX;
+    const img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = box[0];
+    img.height = box[1];
+    if (kind === 'logo') {
+      mark.dataset.kind = 'logo';
+      mark.append(img);
+      head.prepend(mark);
+      img.addEventListener('error', useIcon, { once: true });
+      img.src = src;
+      return true;
+    }
+    const banner = el('div', 'card__banner');
+    banner.dataset.kind = kind === 'banner' ? 'banner' : 'other';
+    banner.append(img);
+    card.prepend(banner);
+    img.addEventListener('error', () => { banner.remove(); useIcon(); }, { once: true });
+    img.src = src;
+    return true;
   }
 
   function makeCard(item, i) {
@@ -276,110 +314,98 @@
     const status = text(item.status);
     const stars = starsText(item.stars);
     const starsDate = text(item.starsDate);
-    const look = statusLook(status);
-    const size = status ? look.size : 's';
-    const large = size === 'l';
+    const typeKey = text(item.type) || NO_TYPE;
+    const tLook = typeLook(typeKey);
+    const sLook = statusLook(status);
 
     const card = el('article', 'card');
-    card.dataset.size = size;
-    if (status && look.dim) card.dataset.dim = 'true';
-    const inner = el('div', 'card__in');
-    const main = el('div', 'card__main');
+    card.dataset.tone = tLook.tone;
+    if (status && sLook.dim) card.dataset.dim = 'true';
+    const body = el('div', 'card__body');
+    const head = el('div', 'card__head');
 
-    const head = el('header', 'card__head');
-    const iconSlot = el('span');
-    const title = el('h3', '', name || '（沒有名稱）');
+    // 名稱就是連結；沒有網址（或網址看不懂）就是純文字
+    const title = el('h3', 'card__name');
     title.id = 'card-h-' + i;
     card.setAttribute('aria-labelledby', title.id);
-    head.append(iconSlot, title);
-    main.append(head);
-
-    if (status) {
-      const tag = el('p', 'tag');
-      tag.dataset.mark = look.mark.slice(2);
-      tag.append(icon(look.mark, 12), el('span', '', status));
-      main.append(tag);
-    }
-    if (summary) main.append(el('p', 'card__sum', summary));
-
-    // 欄位明細：空的就整行不放。extra 是大卡在窄畫面收進「更多」的那幾行
-    const rows = [];
-    const extra = large ? [] : rows;
-    if (!large && useFor) rows.push(fact('適合用在', useFor, 'facts__wide'));
-    if (stars) {
-      const row = el('div', 'facts__stars');
-      const dd = el('dd');
-      dd.append(el('b', 'num', stars));
-      if (starsDate) dd.append(el('small', '', starsDate + ' 查的'));
-      row.append(el('dt', '', 'GitHub 星星'), dd);
-      rows.push(row);
-    }
-    if (addedAt) rows.push(fact('加入日期', addedAt));
-    if (installedAt) rows.push(fact('裝在哪裡', installedAt, 'facts__wide'));
-    if (source) extra.push(fact('來源', source, 'facts__wide'));
-    if (note) extra.push(fact('提醒', note, 'facts__wide'));
-
-    if (large && useFor) {
-      const use = el('dl', 'card__use');
-      use.append(el('dt', '', '適合用在'), el('dd', '', useFor));
-      main.append(use);
-    }
-
-    const foot = el('div', 'card__foot');
+    const label = name || '（沒有名稱）';
     const url = rawUrl ? safeUrl(rawUrl) : null;
+    // 名稱尾端與星星共用一個不換行的小段。
+    // 星星數字長到離譜（超過 GLUE_STARS_MAX 個字）就不黏，免得那一小段比卡片還寬。
+    const nameText = el('span', 'card__text');
+    let star = null;
+    if (stars) {
+      star = el('span', 'card__stars');
+      star.append('\u00a0', icon('i-star', 12), el('span', 'visually-hidden', 'GitHub 星星 '), el('span', 'num', stars));
+    }
+    if (star && stars.length <= GLUE_STARS_MAX) {
+      const chars = Array.from(label);
+      const tailLength = /\p{Pe}$/u.test(label) && stars.length <= 7 ? 2 : 1;
+      const cut = Math.max(0, chars.length - tailLength);
+      const glue = el('span', 'card__glue', chars.slice(cut).join(''));
+      glue.append(star);
+      nameText.append(chars.slice(0, cut).join(''), glue);
+    } else {
+      nameText.append(label);
+      if (star) {
+        star.dataset.long = 'true';
+        nameText.append(star);
+      }
+    }
     if (url) {
       const a = el('a', 'card__link');
       a.href = url.href;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.title = url.href;
-      a.append(el('span', '', urlLabel(url)), el('span', 'visually-hidden', '（' + (name || '這一項') + ' 的網址，另開分頁）'));
-      foot.append(a);
+      a.append(nameText, el('span', 'visually-hidden', '（另開分頁）'));
+      title.append(a);
     } else {
-      foot.append(el('p', 'card__nolink', rawUrl ? '網址格式看不懂：' + rawUrl : '沒有網址'));
+      title.append(nameText);
     }
-    let more = null;
-    if (extra.length) {
-      more = el('details', 'more');
+    head.append(title);
+    body.append(head);
+
+    if (status) {
+      const tag = el('p', 'tag');
+      tag.dataset.mark = sLook.mark.slice(2);
+      tag.append(icon(sLook.mark, 10), el('span', '', status));
+      body.append(tag);
+    }
+    if (summary) body.append(el('p', 'card__sum', summary));
+
+    // 其他欄位收進「更多」：空的那行不放，全空就沒有「更多」
+    const rows = [];
+    if (units(name) > LONG_NAME) {
+      nameText.dataset.long = 'true';
+      rows.push(fact('完整名稱', name));
+    }
+    if (useFor) rows.push(fact('適合用在', useFor));
+    if (installedAt) rows.push(fact('裝在哪裡', installedAt));
+    if (source) rows.push(fact('來源', source));
+    if (addedAt) rows.push(fact('加入日期', addedAt));
+    if (note) rows.push(fact('備註', note));
+    if (stars && starsDate) rows.push(fact('星星查詢日期', starsDate));
+    if (rawUrl && !url) rows.push(fact('網址（格式看不懂）', rawUrl));
+    if (rows.length) {
+      const more = el('details', 'more');
       const sum = el('summary');
-      sum.append(el('span', '', '更多'), el('span', 'visually-hidden', (name || '這一項') + ' 的細節'));
+      sum.append(el('span', '', '更多'), el('span', 'visually-hidden', label + ' 的細節'));
       const facts = el('dl', 'facts');
-      facts.append(...extra);
+      facts.append(...rows);
       more.append(sum, facts);
+      body.append(more);
+    } else {
+      // 沒有「更多」可以展開，說明就不截斷
+      card.dataset.plain = 'true';
     }
-    main.append(foot);
-    inner.append(main);
+    card.append(body);
+    const hasImage = addMedia(item, tLook, card, head);
 
-    if (large) {
-      if (rows.length) {
-        const facts = el('dl', 'facts');
-        facts.append(...rows);
-        inner.append(facts);
-      }
-      if (more) { inner.append(more); wideWatch.observe(card); }
-    } else if (more) {
-      foot.append(more);
-    }
-    card.append(inner);
-
-    const c = {
-      item, el: card, iconSlot, size, more,
-      typeKey: text(item.type) || NO_TYPE,
+    return {
+      item, el: card, typeKey, hasImage,
       statusKey: status || NO_STATUS,
       hay: norm([name, summary, useFor, source, note, installedAt].join('\n')),
-      compact: units(name) <= 26 && units(summary) <= 72,
-      long: units(name) >= 30 || units(summary) >= 84,
-      weight: units(name) + units(summary),
-      open: false,
     };
-    if (more && !large) {
-      more.addEventListener('toggle', () => {
-        c.open = more.open;
-        const sec = sections.find((s) => s.cards.includes(c));
-        if (sec) layout(sec);
-      });
-    }
-    return c;
   }
 
   /* ---------- 搜尋、篩選 ---------- */
@@ -403,7 +429,6 @@
       sec.count.textContent = n + ' 項';
       sec.chipCount.textContent = String(n);
       sec.chip.disabled = n === 0;
-      if (n) layout(sec);
     });
 
     // 每個選項旁的數字：按下去會剩幾項
@@ -497,7 +522,9 @@
   /* ---------- 類別跳轉 ---------- */
 
   function jumpTo(sec, heading) {
-    sec.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    const headerBottom = els.bar.offsetHeight + els.jump.offsetHeight;
+    const top = sec.getBoundingClientRect().top + window.scrollY - headerBottom;
+    window.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     heading.focus({ preventScroll: true });
   }
 
@@ -509,140 +536,6 @@
     els.jump.dataset.tucked = String(y > lastY && y > 240);
     lastY = y;
   }, { passive: true });
-
-  /* ---------- 排磚 ---------- */
-
-  function colsOf(grid) {
-    return Math.max(1, parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 1);
-  }
-
-  // 每張卡想佔幾欄幾列：大小由狀態決定，手機上短的小卡可以兩張並排
-  function wantSpan(c, cols) {
-    if (cols === 1) return [1, 1];
-    if (c.size === 'l') return cols >= 3 ? [2, 2] : [2, 1];
-    if (c.size === 'm') return [2, 1];
-    if (cols === 2) return c.compact && !c.open ? [1, 1] : [2, 1];
-    return [c.long ? 2 : 1, 1];
-  }
-
-  // 排出有節奏的順序：一張大卡配幾張中小卡，大卡左右輪流；剩下的一列一列湊滿
-  function arrange(list, cols) {
-    const tiles = list.map((c) => { const [w, h] = wantSpan(c, cols); return { card: c, w: Math.min(w, cols), h, x: 0, y: 0, right: false }; });
-    const large = tiles.filter((t) => t.card.size === 'l');
-    const pool = tiles.filter((t) => t.card.size !== 'l');
-    const smallOf = (w) => pool.filter((t) => t.card.size === 's' && t.w === w);
-    if (cols === 3) {
-      // 三欄時兩欄寬的卡要有一欄寬的卡作伴，不然會整列拉滿變成列表
-      let ones = Math.max(0, smallOf(1).length - large.length * 2);
-      let twos = pool.length - smallOf(1).length;
-      const wide = smallOf(2).sort((a, b) => a.card.weight - b.card.weight);
-      while (twos > ones && wide.length) { wide.shift().w = 1; twos -= 1; ones += 1; }
-    }
-    // 格子總數湊不滿整列時，把字最多的幾張小卡加寬一欄，尾巴才不會只剩一張拉得很長
-    const need = (cols - (tiles.reduce((n, t) => n + t.w * t.h, 0) % cols)) % cols;
-    if (cols > 1 && cols !== 3) smallOf(1).sort((a, b) => b.card.weight - a.card.weight).slice(0, need).forEach((t) => { t.w = 2; });
-
-    const take = (test) => { const i = pool.findIndex(test); return i === -1 ? null : pool.splice(i, 1)[0]; };
-    const out = [];
-    // 三欄時先替每張中卡留一張小卡作伴，剩下的才分給大卡
-    const reserve = cols === 3 ? pool.filter((t) => t.card.size === 'm').length : 0;
-    const fillRow = (room, smallFirst, keep) => {
-      let first = true;
-      while (room > 0) {
-        if (keep && smallOf(1).length <= keep) break;
-        const fits = (t) => t.w <= room;
-        const t = ((smallFirst || !first) && take((x) => x.card.size === 's' && fits(x))) || take(fits);
-        if (!t) break;
-        room -= t.w;
-        first = false;
-        out.push(t);
-      }
-    };
-    large.forEach((big, k) => {
-      // 小卡快用完時，先把「中卡＋小卡」那幾列排掉，免得預留的小卡被前面的空位吸走
-      if (reserve && smallOf(1).length <= reserve) while (pool.some((t) => t.card.size === 'm')) fillRow(cols, false);
-      big.right = cols >= 3 && k % 2 === 1;
-      out.push(big);
-      if (cols >= 3) { fillRow(cols - 2, k % 3 !== 1, reserve); fillRow(cols - 2, true, reserve); }
-      else fillRow(cols, k % 2 === 0);
-    });
-    while (pool.length) fillRow(cols, false);
-    return out;
-  }
-
-  // 往空格裡塞，最後把剩下的洞用旁邊的卡補滿，區塊尾巴不留空洞
-  function pack(tiles, cols) {
-    const occ = [];
-    const cell = (r, c) => (occ[r] ? occ[r][c] : null);
-    const free = (r, c, w, h) => {
-      for (let y = r; y < r + h; y += 1) for (let x = c; x < c + w; x += 1) if (cell(y, x)) return false;
-      return true;
-    };
-    const mark = (t) => {
-      for (let y = t.y; y < t.y + t.h; y += 1) {
-        if (!occ[y]) occ[y] = new Array(cols).fill(null);
-        for (let x = t.x; x < t.x + t.w; x += 1) occ[y][x] = t;
-      }
-    };
-    tiles.forEach((t) => {
-      t.w = Math.min(t.w, cols);
-      for (let r = 0; ; r += 1) {
-        const starts = [];
-        for (let c = 0; c <= cols - t.w; c += 1) starts.push(c);
-        if (t.right) starts.reverse();
-        const c = starts.find((x) => free(r, x, t.w, t.h));
-        if (c !== undefined) { t.y = r; t.x = c; mark(t); break; }
-      }
-    });
-    for (let guard = 0; guard < 400; guard += 1) {
-      let changed = false;
-      for (let r = 0; r < occ.length && !changed; r += 1) {
-        for (let c = 0; c < cols && !changed; c += 1) {
-          if (cell(r, c)) continue;
-          const left = c > 0 ? cell(r, c - 1) : null;
-          const right = c < cols - 1 ? cell(r, c + 1) : null;
-          const up = r > 0 ? cell(r - 1, c) : null;
-          const down = cell(r + 1, c);
-          if (left && free(left.y, c, 1, left.h)) { left.w += 1; mark(left); changed = true; }
-          else if (right && free(right.y, c, 1, right.h)) { right.x -= 1; right.w += 1; mark(right); changed = true; }
-          else if (up && free(r, up.x, up.w, 1)) { up.h += 1; mark(up); changed = true; }
-          else if (down && free(r, down.x, down.w, 1)) { down.y -= 1; down.h += 1; mark(down); changed = true; }
-        }
-      }
-      if (!changed) break;
-    }
-    return tiles.sort((a, b) => (a.y - b.y) || (a.x - b.x));
-  }
-
-  function layout(sec) {
-    const cols = colsOf(sec.grid);
-    sec.cols = cols;
-    const list = sec.cards.filter((c) => c.visible);
-    list.sort((a, b) => (orderIndex(STATUS_ORDER, a.statusKey) - orderIndex(STATUS_ORDER, b.statusKey)) || (cards.indexOf(a) - cards.indexOf(b)));
-    const tiles = pack(arrange(list, cols), cols);
-    const active = document.activeElement;
-    tiles.forEach((t, i) => {
-      const node = t.card.el;
-      node.style.gridColumn = (t.x + 1) + ' / span ' + t.w;
-      node.style.gridRow = (t.y + 1) + ' / span ' + t.h;
-      if (sec.grid.children[i] !== node) {
-        if (node.isConnected && node.parentNode === sec.grid && typeof sec.grid.moveBefore === 'function') sec.grid.moveBefore(node, sec.grid.children[i] || null);
-        else sec.grid.insertBefore(node, sec.grid.children[i] || null);
-      }
-    });
-    sec.cards.filter((c) => !c.visible).forEach((c) => { if (c.el.parentNode !== sec.grid) sec.grid.append(c.el); });
-    if (active && active !== document.activeElement && sec.grid.contains(active)) active.focus({ preventScroll: true });
-  }
-
-  let resizeQueued = false;
-  window.addEventListener('resize', () => {
-    if (resizeQueued) return;
-    resizeQueued = true;
-    requestAnimationFrame(() => {
-      resizeQueued = false;
-      sections.forEach((sec) => { if (!sec.el.hidden && colsOf(sec.grid) !== sec.cols) layout(sec); });
-    });
-  });
 
   readUrl();
   load();

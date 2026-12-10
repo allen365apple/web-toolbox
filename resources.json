@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "最後更新": "2026-12-11 02:30（台北時間）",
+    "最後更新": "2026-12-11 03:55（台北時間）",
     "誰幫忙的": "網站小柏",
-    "修改摘要": "第一版：收齊 web-design-skills.md、審查報告、@EXM7777 貼文與網站小柏設定裡的網站資源。"
+    "修改摘要": "新增 image／imageKind 欄位（本機存的網站公開預覽圖或 logo），卡片改小用。"
   },
   "說明": {
     "怎麼新增": "在 items 最後面加一筆，欄位照下面；兩個版本（/taste/、/hallmark/）都會自動讀這個檔，不用改畫面程式。",
@@ -30,7 +30,9 @@
       "source": "來源，例如誰推薦、哪篇文",
       "stars": "GitHub 星星數字（查不到就 null）",
       "starsDate": "星星是哪天查的（沒有就留空字串）",
-      "note": "補充提醒（可留空字串）"
+      "note": "補充提醒（可留空字串）",
+      "image": "卡片小圖的本機路徑（例如 img/01.webp；沒有圖就留空字串，畫面會用類別圖示代替）",
+      "imageKind": "banner（橫幅預覽圖，16:9）或 logo（方形標誌）；沒有圖就留空字串"
     }
   },
   "items": [
@@ -46,7 +48,9 @@
       "source": "X 貼文（@GaoShanZkk）；2026-12-03 審查，柏文 2026-12-04 同意安裝",
       "stars": 67253,
       "starsDate": "2026-12-06",
-      "note": "用它的 AI 生圖功能要 Together AI 金鑰（TOGETHER_API_KEY），目前沒開，要開先問柏文。"
+      "note": "用它的 AI 生圖功能要 Together AI 金鑰（TOGETHER_API_KEY），目前沒開，要開先問柏文。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Taste Skill（design-taste-frontend）",
@@ -60,7 +64,9 @@
       "source": "X 貼文（@GaoShanZkk、@EXM7777 都提到）；2026-12-08 經 Lumi 審查後安裝",
       "stars": 125888,
       "starsDate": "2026-12-06",
-      "note": "複製安裝，不會自動更新。自動檢查用 hermes-box 上的 Node 22。web-design-skills.md 還寫「不裝」，是舊的結論。"
+      "note": "複製安裝，不會自動更新。自動檢查用 hermes-box 上的 Node 22。web-design-skills.md 還寫「不裝」，是舊的結論。",
+      "image": "img/01.webp",
+      "imageKind": "banner"
     },
     {
       "name": "modern-web-guidance",
@@ -74,7 +80,9 @@
       "source": "X 貼文（@67bruh67）；網站小柏設定",
       "stars": 29215,
       "starsDate": "2026-12-06",
-      "note": ""
+      "note": "",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "web-perf",
@@ -88,7 +96,9 @@
       "source": "網站小柏設定",
       "stars": 3603,
       "starsDate": "2026-12-06",
-      "note": "星星是整個 cloudflare/skills 倉庫的，不是這個 skill 單獨的。"
+      "note": "星星是整個 cloudflare/skills 倉庫的，不是這個 skill 單獨的。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "react-best-practices",
@@ -102,7 +112,9 @@
       "source": "網站小柏設定",
       "stars": 360,
       "starsDate": "2026-12-06",
-      "note": "星星是整個 vercel/vercel-plugin 的。2026-12-06 柏文曾要求移除 Grok Bot 的 Vercel 外掛，這個 skill 現在還能不能用要再確認。"
+      "note": "星星是整個 vercel/vercel-plugin 的。2026-12-06 柏文曾要求移除 Grok Bot 的 Vercel 外掛，這個 skill 現在還能不能用要再確認。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "nextjs-on-cloudflare",
@@ -116,7 +128,9 @@
       "source": "網站小柏設定",
       "stars": 3603,
       "starsDate": "2026-12-06",
-      "note": "星星是整個 cloudflare/skills 倉庫的。相關專案 vinext 9,462 顆星。Jebby 在 Jesse 的 Cloudflare 帳號上，沒有柏文明講不要動。"
+      "note": "星星是整個 cloudflare/skills 倉庫的。相關專案 vinext 9,462 顆星。Jebby 在 Jesse 的 Cloudflare 帳號上，沒有柏文明講不要動。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "pstack",
@@ -130,7 +144,9 @@
       "source": "2026-12-06 安裝紀錄",
       "stars": null,
       "starsDate": "",
-      "note": "網址和星星沒有可靠來源，所以留空。"
+      "note": "網址和星星沒有可靠來源，所以留空。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Impeccable",
@@ -144,7 +160,9 @@
       "source": "X 貼文（@0xGenAi）；@EXM7777 的貼文也提到（官網 impeccable.style）",
       "stars": 122421,
       "starsDate": "2026-12-06",
-      "note": "要裝先問柏文。不需要帳號或 API 金鑰。"
+      "note": "要裝先問柏文。不需要帳號或 API 金鑰。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "a11y-debugging（無障礙檢查）",
@@ -158,7 +176,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": 60897,
       "starsDate": "2026-12-06",
-      "note": "skill 在這個倉庫的 skills/a11y-debugging，星星是整個倉庫的。會牽涉裝 Chrome DevTools MCP，要先問柏文。"
+      "note": "skill 在這個倉庫的 skills/a11y-debugging，星星是整個倉庫的。會牽涉裝 Chrome DevTools MCP，要先問柏文。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Diagram Design（說明圖）",
@@ -172,7 +192,9 @@
       "source": "X 貼文（@GaoShanZkk、@0xGenAi）",
       "stars": 79486,
       "starsDate": "2026-12-06",
-      "note": ""
+      "note": "",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "UI/UX Pro Max",
@@ -186,7 +208,9 @@
       "source": "X 貼文（@GaoShanZkk、@0xGenAi）",
       "stars": 159278,
       "starsDate": "2026-12-06",
-      "note": "星星是清單裡最多的，但跟 Hallmark 大多重疊，再裝一套容易打架。"
+      "note": "星星是清單裡最多的，但跟 Hallmark 大多重疊，再裝一套容易打架。",
+      "image": "img/10.webp",
+      "imageKind": "logo"
     },
     {
       "name": "Emil Kowalski 的 Skills",
@@ -200,7 +224,9 @@
       "source": "X 貼文（@0xGenAi）；@EXM7777 的貼文也提到",
       "stars": 62941,
       "starsDate": "2026-12-06",
-      "note": ""
+      "note": "",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "gemini-frontend-design",
@@ -214,7 +240,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": 4724,
       "starsDate": "2026-12-06",
-      "note": "星星是整個 google-gemini/demolab 倉庫的。"
+      "note": "星星是整個 google-gemini/demolab 倉庫的。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Stitch Skills（含 extract-design-md、enhance-prompt）",
@@ -228,7 +256,9 @@
       "source": "X 貼文（@67bruh67、@KobinFlow）；2026-12-04 柏文同意先不裝",
       "stars": 16682,
       "starsDate": "2026-12-06",
-      "note": "一定要 Stitch API 金鑰和 MCP；而且「抽別人網站再做一個像的」接近複製，不做。"
+      "note": "一定要 Stitch API 金鑰和 MCP；而且「抽別人網站再做一個像的」接近複製，不做。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Jakub 的 Skills",
@@ -242,7 +272,9 @@
       "source": "X 貼文（@GaoShanZkk、@0xGenAi）",
       "stars": 13613,
       "starsDate": "2026-12-06",
-      "note": ""
+      "note": "",
+      "image": "img/14.webp",
+      "imageKind": "banner"
     },
     {
       "name": "make-interfaces-feel-better",
@@ -256,7 +288,9 @@
       "source": "X 貼文（@EXM7777）第 3、4 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。"
+      "note": "還沒裝，只是參考。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "web-interface-guidelines（Vercel）",
@@ -270,7 +304,9 @@
       "source": "X 貼文（@EXM7777）第 3、4 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。"
+      "note": "還沒裝，只是參考。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "ibelick/skills（extract-taste 等）",
@@ -284,7 +320,9 @@
       "source": "X 貼文（@EXM7777）第 1 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。extract-taste 是把別人網站重建成程式碼，跟「不複製別人網站」衝突，不用。"
+      "note": "還沒裝，只是參考。extract-taste 是把別人網站重建成程式碼，跟「不複製別人網站」衝突，不用。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Scroll World",
@@ -298,7 +336,9 @@
       "source": "X 貼文（@GaoShanZkk），2026-12-03 審查報告",
       "stars": 11369,
       "starsDate": "2026-12-03",
-      "note": "審查時已約 4 個月沒更新。"
+      "note": "審查時已約 4 個月沒更新。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Frontend Slides",
@@ -312,7 +352,9 @@
       "source": "X 貼文（@GaoShanZkk），2026-12-03 審查報告",
       "stars": 33574,
       "starsDate": "2026-12-03",
-      "note": "審查時已約 5 個月沒更新，部署腳本有風險。"
+      "note": "審查時已約 5 個月沒更新，部署腳本有風險。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Archify",
@@ -326,7 +368,9 @@
       "source": "X 貼文（@GaoShanZkk），2026-12-03 審查報告",
       "stars": 102637,
       "starsDate": "2026-12-03",
-      "note": "本體很大（約 185 MB），用途不符。"
+      "note": "本體很大（約 185 MB），用途不符。",
+      "image": "img/20.webp",
+      "imageKind": "banner"
     },
     {
       "name": "AI Website Cloner",
@@ -340,7 +384,9 @@
       "source": "X 貼文（@GaoShanZkk），2026-12-03 審查報告",
       "stars": 40400,
       "starsDate": "2026-12-03",
-      "note": "有著作權風險。"
+      "note": "有著作權風險。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Refero Styles",
@@ -354,7 +400,9 @@
       "source": "柏文指定的設計靈感網站（網站小柏設定）",
       "stars": null,
       "starsDate": "",
-      "note": "只拿來找靈感，不復刻別人的網站。"
+      "note": "只拿來找靈感，不復刻別人的網站。",
+      "image": "img/22.webp",
+      "imageKind": "banner"
     },
     {
       "name": "CTA Gallery",
@@ -368,7 +416,9 @@
       "source": "柏文指定的設計靈感網站（網站小柏設定）",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/23.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Footer Design",
@@ -382,7 +432,9 @@
       "source": "柏文指定的設計靈感網站（網站小柏設定）",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/24.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Inspora",
@@ -396,7 +448,9 @@
       "source": "X 貼文（@EXM7777），柏文 2026-12-10 同意加入",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/25.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Uizze",
@@ -410,7 +464,9 @@
       "source": "X 貼文（@EXM7777），柏文 2026-12-10 同意加入",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/26.webp",
+      "imageKind": "banner"
     },
     {
       "name": "aiforui.dev/polish",
@@ -424,7 +480,9 @@
       "source": "X 貼文（@EXM7777）第 4 階段圖表列為來源",
       "stars": null,
       "starsDate": "",
-      "note": "只看過圖表上的名稱和網址，內容還沒細讀。"
+      "note": "只看過圖表上的名稱和網址，內容還沒細讀。",
+      "image": "img/27.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Awesome DESIGN.md",
@@ -438,7 +496,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": 134468,
       "starsDate": "2026-12-06",
-      "note": "不要把別人的品牌規範套到柏文的網站，等於變相複製外觀。"
+      "note": "不要把別人的品牌規範套到柏文的網站，等於變相複製外觀。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Scrolltide",
@@ -452,7 +512,9 @@
       "source": "建立網站小柏時評估",
       "stars": null,
       "starsDate": "",
-      "note": "要付費（查看時頁面寫終身方案 $299）。"
+      "note": "要付費（查看時頁面寫終身方案 $299）。",
+      "image": "img/29.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Scroll Shaders",
@@ -466,7 +528,9 @@
       "source": "建立網站小柏時評估",
       "stars": null,
       "starsDate": "",
-      "note": "要付費（查看時頁面寫終身方案 $239）。"
+      "note": "要付費（查看時頁面寫終身方案 $239）。",
+      "image": "img/30.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Atmospheric Glass 範例（Google DESIGN.md）",
@@ -480,7 +544,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Google 響應式設計課程（web.dev/learn/design）",
@@ -494,7 +560,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Google 在 AI 時代的視覺識別（design.google）",
@@ -508,7 +576,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/33.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Nano Banana 圖像提示指南",
@@ -522,7 +592,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/34.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Veo 3.1 影片提示指南",
@@ -536,7 +608,9 @@
       "source": "X 貼文（@67bruh67）",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/35.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Claude Code",
@@ -550,7 +624,9 @@
       "source": "柏文的 AI 開發環境",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Codex CLI",
@@ -564,7 +640,9 @@
       "source": "柏文的 AI 開發環境",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Antigravity CLI（agy）",
@@ -578,7 +656,9 @@
       "source": "Lumi 的安裝與額度提醒紀錄",
       "stars": null,
       "starsDate": "",
-      "note": "網址沒有可靠來源，所以留空。"
+      "note": "網址沒有可靠來源，所以留空。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "T3 Code",
@@ -592,7 +672,9 @@
       "source": "柏文的 AI 開發環境",
       "stars": null,
       "starsDate": "",
-      "note": "網址沒有可靠來源，所以留空。Lumi 的連線分享約 2026-12-29 失效。"
+      "note": "網址沒有可靠來源，所以留空。Lumi 的連線分享約 2026-12-29 失效。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "DESIGN.md 格式（Google）",
@@ -606,7 +688,9 @@
       "source": "X 貼文（@67bruh67）；柏文 2026-12-04 同意為論文網站寫 DESIGN.md",
       "stars": 29542,
       "starsDate": "2026-12-06",
-      "note": "只是格式，不要照搬倉庫裡別人的範例。"
+      "note": "只是格式，不要照搬倉庫裡別人的範例。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "shadcn/ui",
@@ -620,7 +704,9 @@
       "source": "X 貼文（@EXM7777）第 2 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。"
+      "note": "還沒裝，只是參考。",
+      "image": "img/41.webp",
+      "imageKind": "banner"
     },
     {
       "name": "beautifului.dev",
@@ -634,7 +720,9 @@
       "source": "X 貼文（@EXM7777）第 2 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。只看過圖表上的名稱，內容還沒細讀。"
+      "note": "還沒裝，只是參考。只看過圖表上的名稱，內容還沒細讀。",
+      "image": "img/42.webp",
+      "imageKind": "logo"
     },
     {
       "name": "beui.dev",
@@ -648,7 +736,9 @@
       "source": "X 貼文（@EXM7777）第 2 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。只看過圖表上的名稱，內容還沒細讀。"
+      "note": "還沒裝，只是參考。只看過圖表上的名稱，內容還沒細讀。",
+      "image": "img/43.webp",
+      "imageKind": "banner"
     },
     {
       "name": "rareui.com",
@@ -662,7 +752,9 @@
       "source": "X 貼文（@EXM7777）第 2 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。2026-12-11 檢查時網站回 429（太多請求），尚未確認內容。"
+      "note": "還沒裝，只是參考。2026-12-11 檢查時網站回 429（太多請求），尚未確認內容。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "paneloui.com",
@@ -676,7 +768,9 @@
       "source": "X 貼文（@EXM7777）第 2 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。"
+      "note": "還沒裝，只是參考。",
+      "image": "img/45.webp",
+      "imageKind": "banner"
     },
     {
       "name": "affectui.com",
@@ -690,7 +784,9 @@
       "source": "X 貼文（@EXM7777）第 2 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。"
+      "note": "還沒裝，只是參考。",
+      "image": "img/46.webp",
+      "imageKind": "banner"
     },
     {
       "name": "transitions.dev",
@@ -704,7 +800,9 @@
       "source": "X 貼文（@EXM7777）第 2 階段",
       "stars": null,
       "starsDate": "",
-      "note": "還沒裝，只是參考。"
+      "note": "還沒裝，只是參考。",
+      "image": "img/47.webp",
+      "imageKind": "banner"
     },
     {
       "name": "GitHub Pages",
@@ -718,7 +816,9 @@
       "source": "柏文現有網站",
       "stars": null,
       "starsDate": "",
-      "note": "目前的 token 沒有 workflow 權限，改不了 .github/workflows。"
+      "note": "目前的 token 沒有 workflow 權限，改不了 .github/workflows。",
+      "image": "",
+      "imageKind": ""
     },
     {
       "name": "Cloudflare Pages",
@@ -732,7 +832,9 @@
       "source": "柏文現有網站",
       "stars": null,
       "starsDate": "",
-      "note": ""
+      "note": "",
+      "image": "img/49.webp",
+      "imageKind": "banner"
     },
     {
       "name": "Cloudflare Workers",
@@ -746,7 +848,9 @@
       "source": "柏文現有網站",
       "stars": null,
       "starsDate": "",
-      "note": "Jebby Dashboard 也跑在 Cloudflare，但是在 Jesse 的帳號上，沒有柏文明講不要動。"
+      "note": "Jebby Dashboard 也跑在 Cloudflare，但是在 Jesse 的帳號上，沒有柏文明講不要動。",
+      "image": "img/50.webp",
+      "imageKind": "banner"
     }
   ]
 }

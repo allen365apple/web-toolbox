@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- 最後更新：2026-12-11 02:36（台北時間） -->
+<!-- 誰幫忙的：網站小柏 -->
+<!-- 修改摘要：Hallmark 版第一版，Almanac 主題的資源名冊，搜尋、篩選、網址同步都從 resources.json 算出來。 -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網站資源 Dashboard</title>
+  <meta name="description" content="柏文收集的網站資源名冊，可以搜尋、依類型和狀態篩選，挑出要用的東西。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#results">跳到資源清單</a>
+
+  <header class="top">
+    <div class="container top__grid">
+      <div class="top__title">
+        <h1>網站資源 Dashboard</h1>
+        <p class="lead">能幫網站變好的東西都收在這裡，搜尋或篩選後挑來用。</p>
+      </div>
+      <nav class="top__links" aria-label="其他頁面">
+        <a class="textlink" href="../">回入口頁</a>
+        <a class="textlink" href="../resources.json">給 AI 看的原始資料</a>
+      </nav>
+      <dl class="stats" id="stats" aria-label="各類型數量" hidden></dl>
+      <p class="top__updated" id="updated" hidden></p>
+    </div>
+  </header>
+
+  <main>
+    <noscript>
+      <div class="container">
+        <p class="notice">這一頁要開啟 JavaScript 才能搜尋和篩選。現在沒辦法執行程式，所以清單出不來。你可以改看 <a href="../resources.json">原始資料檔 resources.json</a>，內容是一樣的。</p>
+      </div>
+    </noscript>
+
+    <search class="finder">
+      <div class="container">
+        <label class="finder__label" for="q">搜尋</label>
+        <input class="field" id="q" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入名稱、用途、來源或備註">
+      </div>
+    </search>
+
+    <section class="filters" id="filters" aria-labelledby="filters-title" hidden>
+      <div class="container filters__grid">
+        <h2 class="visually-hidden" id="filters-title">篩選條件</h2>
+        <fieldset class="group" id="filter-type">
+          <legend>類型</legend>
+          <div class="chips" data-chips></div>
+        </fieldset>
+        <fieldset class="group" id="filter-status">
+          <legend>狀態</legend>
+          <div class="chips" data-chips></div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-title" tabindex="-1">
+      <div class="container">
+        <div class="results__head">
+          <h2 id="results-title">資源清單</h2>
+          <p class="results__count" id="count" role="status" aria-live="polite"></p>
+          <button class="btn" id="reset" type="button" hidden>清除搜尋與篩選</button>
+        </div>
+        <div class="sheet">
+          <div id="state"></div>
+          <ul class="list" id="list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

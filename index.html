@@ -1,0 +1,96 @@
+<!-- 最後更新：2026-12-11 02:31:49 +0800 -->
+<!-- 誰幫忙的：網站小柏 -->
+<!-- 修改摘要：建立網站資源入口頁 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網站資源 Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(2rem, 10vw, 7rem) 1rem;
+      background: #f3f3f1;
+      color: #222321;
+      font: 1rem/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 42rem;
+      margin-inline: auto;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 1px solid #d7d8d4;
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      color: #4e504c;
+    }
+
+    nav {
+      display: grid;
+      gap: 0.75rem;
+      margin-block: 1.5rem 1rem;
+    }
+
+    nav a {
+      display: grid;
+      min-height: max(44px, 3.25rem);
+      place-items: center;
+      padding: 0.5rem 1rem;
+      border: 1px solid #777973;
+      border-radius: 0.5rem;
+      color: inherit;
+      font-size: max(16px, 1rem);
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #ededea;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #305caa;
+      outline-offset: 3px;
+    }
+
+    .source-link {
+      color: #4e504c;
+      font-size: 0.875rem;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (min-width: 36rem) {
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>網站資源 Dashboard</h1>
+    <p>柏文收集的網站 skill、靈感網站、工具和平台，兩種畫面請挑一個比較</p>
+    <nav aria-label="版本選擇">
+      <a href="./taste/">Taste Skill 版</a>
+      <a href="./hallmark/">Hallmark 版</a>
+    </nav>
+    <a class="source-link" href="./resources.json">原始資料（給 AI 看）</a>
+  </main>
+</body>
+</html>

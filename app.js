@@ -1,6 +1,6 @@
-// 最後更新：2026-12-11 04:03（台北時間）
+// 最後更新：2026-12-11 04:09（台北時間）
 // 誰幫忙的：網站小柏
-// 修改摘要：v3 第二輪：區塊內有圖卡優先，載圖失敗改用類別圖示，星星接在名稱尾端。
+// 修改摘要：v4：區塊內改照狀態排序（已安裝在用 → 參考用 → 還沒裝待評估 → 不建議裝），同狀態有星星的照星星多到少，不再用「有圖排前面」。
 
 (() => {
   'use strict';
@@ -14,7 +14,7 @@
     '服務平台': { tone: 'plum', icon: 'i-layers' },
   };
   const UNKNOWN_TYPE_LOOK = { tone: 'neutral', icon: 'i-dashed' };
-  const STATUS_ORDER = ['已安裝在用', '還沒裝待評估', '參考用', '不建議裝'];
+  const STATUS_ORDER = ['已安裝在用', '參考用', '還沒裝待評估', '不建議裝'];
   const STATUS_LOOK = {
     '已安裝在用': { mark: 's-full' },
     '還沒裝待評估': { mark: 's-half' },
@@ -227,7 +227,11 @@
 
       // 有圖的先排，兩組各自保留狀態優先順序；同狀態沿用原始資料順序。
       const own = cards.filter((c) => c.typeKey === type);
-      own.sort((a, b) => (Number(b.hasImage) - Number(a.hasImage)) || (orderIndex(STATUS_ORDER, a.statusKey) - orderIndex(STATUS_ORDER, b.statusKey)));
+      // 排序：先照狀態（已安裝在用 → 參考用 → 還沒裝待評估 → 不建議裝），同狀態裡有星星的照星星多到少，沒星星的排在後面，其餘照原本順序。有沒有圖不影響順序。
+      own.sort((a, b) => (orderIndex(STATUS_ORDER, a.statusKey) - orderIndex(STATUS_ORDER, b.statusKey))
+        || (Number(b.stars !== null) - Number(a.stars !== null))
+        || ((a.stars !== null && b.stars !== null) ? (b.stars - a.stars) : 0)
+        || (a.idx - b.idx));
       grid.append(...own.map((c) => c.el));
       return { type, el: sec, heading, count, chip, chipCount, cards: own };
     });
@@ -402,7 +406,8 @@
     const hasImage = addMedia(item, tLook, card, head);
 
     return {
-      item, el: card, typeKey, hasImage,
+      item, el: card, typeKey, hasImage, idx: i,
+      stars: (typeof item.stars === 'number' && Number.isFinite(item.stars)) ? item.stars : null,
       statusKey: status || NO_STATUS,
       hay: norm([name, summary, useFor, source, note, installedAt].join('\n')),
     };

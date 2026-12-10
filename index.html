@@ -1,99 +1,110 @@
-<!-- 最後更新：2026-12-11 02:42:02 +0800 -->
+<!-- 最後更新：2026-12-11 03:23（台北時間） -->
 <!-- 誰幫忙的：網站小柏 -->
-<!-- 修改摘要：原始資料小連結點擊範圍加到 44px -->
+<!-- 修改摘要：正式版：改成 bento 磚塊卡片格，按類型分區，黏頂搜尋列＋收合篩選＋類別跳轉。 -->
 <!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>網站資源 Dashboard</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: clamp(2rem, 10vw, 7rem) 1rem;
-      background: #f3f3f1;
-      color: #222321;
-      font: 1rem/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-    }
-
-    main {
-      max-width: 42rem;
-      margin-inline: auto;
-      padding: clamp(1.5rem, 5vw, 3rem);
-      border: 1px solid #d7d8d4;
-      border-radius: 1rem;
-      background: #fff;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-      line-height: 1.25;
-    }
-
-    p {
-      margin: 0.75rem 0 0;
-      color: #4e504c;
-    }
-
-    nav {
-      display: grid;
-      gap: 0.75rem;
-      margin-block: 1.5rem 1rem;
-    }
-
-    nav a {
-      display: grid;
-      min-height: max(44px, 3.25rem);
-      place-items: center;
-      padding: 0.5rem 1rem;
-      border: 1px solid #777973;
-      border-radius: 0.5rem;
-      color: inherit;
-      font-size: max(16px, 1rem);
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      background: #ededea;
-    }
-
-    a:focus-visible {
-      outline: 3px solid #305caa;
-      outline-offset: 3px;
-    }
-
-    .source-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: #4e504c;
-      font-size: 0.875rem;
-      text-underline-offset: 0.2em;
-    }
-
-    @media (min-width: 36rem) {
-      nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-  </style>
+  <meta name="description" content="柏文收集的做網站資源：skill、靈感網站、工具軟體、服務平台，一塊一塊排好。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>網站資源 Dashboard</h1>
-    <p>柏文收集的網站 skill、靈感網站、工具和平台，兩種畫面請挑一個比較</p>
-    <nav aria-label="版本選擇">
-      <a href="./taste/">Taste Skill 版</a>
-      <a href="./hallmark/">Hallmark 版</a>
-    </nav>
-    <a class="source-link" href="./resources.json">原始資料（給 AI 看）</a>
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="currentColor"/><circle cx="12" cy="12" r="3" class="sprite__cut"/></symbol>
+    <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="9.5" cy="12" r="6.5" fill="currentColor"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-block" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="11" width="7" height="7" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="2.25" fill="currentColor"/><rect x="5.5" y="10" width="13" height="4.5" rx="2.25" fill="currentColor"/><rect x="8" y="16" width="8" height="4.5" rx="2.25" fill="currentColor"/></symbol>
+    <symbol id="i-dashed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3.4"/></symbol>
+    <symbol id="s-full" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/></symbol>
+    <symbol id="s-half" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 1.75a4.25 4.25 0 0 0 0 8.5Z" fill="currentColor"/></symbol>
+    <symbol id="s-ring" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="s-cross" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+    <symbol id="s-square" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 1.8"/></symbol>
+    <symbol id="u-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+    <symbol id="u-sliders" viewBox="0 0 20 20"><path d="M3 6h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="7.5" cy="6" r="2.4" class="sprite__knob"/><circle cx="12.5" cy="14" r="2.4" class="sprite__knob"/></symbol>
+  </svg>
+
+  <header class="top container">
+    <div class="top__head">
+      <h1>網站資源 Dashboard</h1>
+      <p class="top__lead">柏文收集的做網站資源，哪些在用、哪些只是參考，一塊一塊排好。</p>
+    </div>
+    <div class="top__tally" id="tally" hidden>
+      <p class="top__total"><span class="top__figure num" id="total-count"></span><span class="top__unit">項資源</span></p>
+      <ul class="top__types" id="type-tally" aria-label="各類型數量"></ul>
+    </div>
+    <p class="top__meta">
+      <span id="updated" hidden></span>
+      <a class="rawlink" href="./resources.json">給 AI 看的原始資料</a>
+    </p>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="bar__row container">
+      <search class="bar__search">
+        <label class="visually-hidden" for="q">搜尋資源</label>
+        <svg class="bar__glyph" aria-hidden="true" width="20" height="20"><use href="#u-search"/></svg>
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="搜尋名稱、用途、來源">
+      </search>
+      <button class="bar__toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+        <svg aria-hidden="true" width="20" height="20"><use href="#u-sliders"/></svg>
+        <span>篩選</span>
+        <span class="bar__badge num" id="filter-badge" hidden></span>
+        <span class="visually-hidden" id="filter-badge-text"></span>
+      </button>
+    </div>
+    <div class="panel-anchor container">
+      <div class="panel" id="filter-panel" hidden>
+        <fieldset class="panel__group">
+          <legend>類型</legend>
+          <div class="panel__options" id="opt-type"></div>
+        </fieldset>
+        <fieldset class="panel__group">
+          <legend>狀態</legend>
+          <div class="panel__options" id="opt-status"></div>
+        </fieldset>
+        <div class="panel__foot">
+          <button class="btn btn--quiet" id="panel-clear" type="button">清除篩選</button>
+          <button class="btn" id="panel-close" type="button">看結果</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="jump" id="jump" aria-label="跳到類別">
+    <div class="jump__track container" id="jump-track"></div>
+  </nav>
+
+  <main class="container" id="main">
+    <p class="result" id="result" role="status" aria-live="polite"></p>
+
+    <div class="state" id="state-loading">
+      <p class="state__title">正在讀取資料</p>
+      <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="state" id="state-message" hidden>
+      <h2 class="state__title" id="state-title"></h2>
+      <p class="state__text" id="state-text"></p>
+      <button class="btn" id="state-action" type="button" hidden></button>
+    </div>
+
+    <div id="sections"></div>
+
+    <noscript>
+      <div class="state">
+        <p class="state__title">這一頁需要開啟 JavaScript</p>
+        <p class="state__text">卡片是用程式從資料檔排出來的。瀏覽器關掉 JavaScript 時看不到卡片，可以直接打開<a href="./resources.json">原始資料 resources.json</a>。</p>
+      </div>
+    </noscript>
   </main>
+
+  <footer class="foot container">
+    <p>要新增資源，在 resources.json 的 items 最後面加一筆，這一頁會自己排進去。</p>
+  </footer>
 </body>
 </html>

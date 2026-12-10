@@ -1,6 +1,6 @@
-// 最後更新：2026-12-11 04:09（台北時間）
+// 最後更新：2026-12-11 04:55（台北時間）
 // 誰幫忙的：網站小柏
-// 修改摘要：v4：區塊內改照狀態排序（已安裝在用 → 參考用 → 還沒裝待評估 → 不建議裝），同狀態有星星的照星星多到少，不再用「有圖排前面」。
+// 修改摘要：v5：卡片右上加推薦分數圓點、「更多」裡寫理由；狀態標籤縮小並移到右下角（和「更多」同一行）；排序改為狀態→分數→星星，篩選面板新增「分數高到低」。
 
 (() => {
   'use strict';
@@ -36,18 +36,20 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     q: $('q'), bar: $('bar'), toggle: $('filter-toggle'), badge: $('filter-badge'), badgeText: $('filter-badge-text'),
-    panel: $('filter-panel'), optType: $('opt-type'), optStatus: $('opt-status'), panelClear: $('panel-clear'), panelClose: $('panel-close'),
+    panel: $('filter-panel'), optType: $('opt-type'), optStatus: $('opt-status'), optSort: $('opt-sort'), panelClear: $('panel-clear'), panelClose: $('panel-close'),
     jump: $('jump'), jumpTrack: $('jump-track'), result: $('result'), sections: $('sections'),
     loading: $('state-loading'), message: $('state-message'), stateTitle: $('state-title'), stateText: $('state-text'), stateAction: $('state-action'),
     tally: $('tally'), total: $('total-count'), typeTally: $('type-tally'), updated: $('updated'),
   };
 
-  const state = { q: '', type: '', status: '' };
+  const state = { q: '', type: '', status: '', sort: '' };
   let cards = [];      // { item, el, typeKey, statusKey, hay }
   let sections = [];   // { type, el, heading, count, chip, chipCount, cards }
   let typeOpts = [];   // { value, el, count }
   let statusOpts = [];
+  let sortOpts = [];
   let stateActionFn = null;
+  let sortedBy = '';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- 小工具 ---------- */
@@ -110,6 +112,12 @@
     } catch (err) {
       return '';
     }
+  }
+
+  // 分數只收 1 到 5 的數字，其他當作沒有
+  function scoreOf(v) {
+    const n = typeof v === 'number' ? v : Number(text(v));
+    return Number.isFinite(n) && n >= 1 && n <= 5 ? Math.round(n * 10) / 10 : null;
   }
 
   function starsText(v) {
@@ -225,27 +233,55 @@
       chip.addEventListener('click', () => jumpTo(sec, heading));
       els.jumpTrack.append(chip);
 
-      // 有圖的先排，兩組各自保留狀態優先順序；同狀態沿用原始資料順序。
       const own = cards.filter((c) => c.typeKey === type);
-      // 排序：先照狀態（已安裝在用 → 參考用 → 還沒裝待評估 → 不建議裝），同狀態裡有星星的照星星多到少，沒星星的排在後面，其餘照原本順序。有沒有圖不影響順序。
-      own.sort((a, b) => (orderIndex(STATUS_ORDER, a.statusKey) - orderIndex(STATUS_ORDER, b.statusKey))
-        || (Number(b.stars !== null) - Number(a.stars !== null))
-        || ((a.stars !== null && b.stars !== null) ? (b.stars - a.stars) : 0)
-        || (a.idx - b.idx));
+      own.sort(compareCards);
       grid.append(...own.map((c) => c.el));
-      return { type, el: sec, heading, count, chip, chipCount, cards: own };
+      return { type, el: sec, grid, heading, count, chip, chipCount, cards: own };
     });
 
     // 篩選選項
+    buildSortOptions(els.optSort);
     typeOpts = buildOptions(els.optType, 'type', types, (type) => ({ tone: typeLook(type).tone, icon: typeLook(type).icon, size: 16 }));
     statusOpts = buildOptions(els.optStatus, 'status', statuses, (status) => ({ icon: statusLook(status).mark, size: 12 }));
 
     // 網址帶來的條件，資料裡沒有的值就丟掉
     if (!types.includes(state.type)) state.type = '';
     if (!statuses.includes(state.status)) state.status = '';
+    if (state.sort !== 'score') state.sort = '';
 
     hideState();
     apply();
+  }
+
+  // 排序：預設先照狀態（已安裝在用 → 參考用 → 還沒裝待評估 → 不建議裝），同狀態照推薦分數高到低，
+  // 分數一樣再看 GitHub 星星多到少（沒星星的排後面），最後照資料原本順序。
+  // 選「分數高到低」時，分數最優先，不分狀態。
+  function compareCards(a, b) {
+    const byStatus = orderIndex(STATUS_ORDER, a.statusKey) - orderIndex(STATUS_ORDER, b.statusKey);
+    const byScore = (b.score || 0) - (a.score || 0);
+    const byStars = (Number(b.stars !== null) - Number(a.stars !== null))
+      || ((a.stars !== null && b.stars !== null) ? (b.stars - a.stars) : 0);
+    const first = state.sort === 'score' ? [byScore, byStatus] : [byStatus, byScore];
+    return first[0] || first[1] || byStars || (a.idx - b.idx);
+  }
+
+  function resort() {
+    sections.forEach((sec) => {
+      sec.cards.sort(compareCards);
+      sec.grid.append(...sec.cards.map((c) => c.el));
+    });
+  }
+
+  function buildSortOptions(host) {
+    const defs = [['', '預設：狀態優先，再看分數'], ['score', '分數高到低，不分狀態']];
+    sortOpts = defs.map(([value, label]) => {
+      const btn = el('button', 'opt');
+      btn.type = 'button';
+      btn.append(el('span', 'opt__label', label));
+      btn.addEventListener('click', () => { state.sort = value; apply(); });
+      return { value, el: btn };
+    });
+    host.replaceChildren(...sortOpts.map((o) => o.el));
   }
 
   function buildOptions(host, key, values, lookOf) {
@@ -318,6 +354,8 @@
     const status = text(item.status);
     const stars = starsText(item.stars);
     const starsDate = text(item.starsDate);
+    const score = scoreOf(item.score);
+    const scoreReason = text(item.scoreReason);
     const typeKey = text(item.type) || NO_TYPE;
     const tLook = typeLook(typeKey);
     const sLook = statusLook(status);
@@ -367,18 +405,27 @@
       title.append(nameText);
     }
     head.append(title);
+    if (score !== null) {
+      const badge = el('span', 'score');
+      badge.dataset.score = String(score);
+      badge.append(el('span', 'visually-hidden', '網站小柏推薦 '), el('span', 'num', String(score)), el('span', 'visually-hidden', ' 分（滿分 5）'));
+      head.append(badge);
+    }
     body.append(head);
 
-    if (status) {
-      const tag = el('p', 'tag');
-      tag.dataset.mark = sLook.mark.slice(2);
-      tag.append(icon(sLook.mark, 10), el('span', '', status));
-      body.append(tag);
-    }
     if (summary) body.append(el('p', 'card__sum', summary));
+
+    // 狀態標籤：小小一顆，放卡片右下角，和「更多」同一行
+    let tag = null;
+    if (status) {
+      tag = el('span', 'tag');
+      tag.dataset.mark = sLook.mark.slice(2);
+      tag.append(icon(sLook.mark, 8), el('span', '', status));
+    }
 
     // 其他欄位收進「更多」：空的那行不放，全空就沒有「更多」
     const rows = [];
+    if (score !== null && scoreReason) rows.push(fact('推薦理由（' + score + '／5 分）', scoreReason));
     if (units(name) > LONG_NAME) {
       nameText.dataset.long = 'true';
       rows.push(fact('完整名稱', name));
@@ -394,6 +441,7 @@
       const more = el('details', 'more');
       const sum = el('summary');
       sum.append(el('span', '', '更多'), el('span', 'visually-hidden', label + ' 的細節'));
+      if (tag) sum.append(tag);
       const facts = el('dl', 'facts');
       facts.append(...rows);
       more.append(sum, facts);
@@ -401,12 +449,18 @@
     } else {
       // 沒有「更多」可以展開，說明就不截斷
       card.dataset.plain = 'true';
+      if (tag) {
+        const foot = el('div', 'card__foot');
+        foot.append(tag);
+        body.append(foot);
+      }
     }
     card.append(body);
     const hasImage = addMedia(item, tLook, card, head);
 
     return {
       item, el: card, typeKey, hasImage, idx: i,
+      score: score === null ? 0 : score,
       stars: (typeof item.stars === 'number' && Number.isFinite(item.stars)) ? item.stars : null,
       statusKey: status || NO_STATUS,
       hay: norm([name, summary, useFor, source, note, installedAt].join('\n')),
@@ -420,6 +474,9 @@
     const hitQ = (c) => terms.every((t) => c.hay.includes(t));
     const hitType = (c) => !state.type || c.typeKey === state.type;
     const hitStatus = (c) => !state.status || c.statusKey === state.status;
+
+    if (sortedBy !== state.sort) { sortedBy = state.sort; resort(); }
+    sortOpts.forEach((o) => o.el.setAttribute('aria-pressed', String(o.value === state.sort)));
 
     let shown = 0;
     cards.forEach((c) => {
@@ -482,6 +539,7 @@
     if (state.q.trim()) params.set('q', state.q.trim());
     if (state.type) params.set('type', state.type);
     if (state.status) params.set('status', state.status);
+    if (state.sort) params.set('sort', state.sort);
     const qs = params.toString();
     const next = location.pathname + (qs ? '?' + qs : '') + location.hash;
     if (next !== location.pathname + location.search + location.hash) history.replaceState(null, '', next);
@@ -492,6 +550,7 @@
     state.q = params.get('q') || '';
     state.type = params.get('type') || '';
     state.status = params.get('status') || '';
+    state.sort = params.get('sort') || '';
     els.q.value = state.q;
   }
 

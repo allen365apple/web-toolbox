@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "最後更新": "2026-12-11 03:55（台北時間）",
+    "最後更新": "2026-12-11 04:20（台北時間）",
     "誰幫忙的": "網站小柏",
-    "修改摘要": "新增 image／imageKind 欄位（本機存的網站公開預覽圖或 logo），卡片改小用。"
+    "修改摘要": "v5：每筆加上 score（網站小柏推薦分數 1–5）和 scoreReason；新增 18 筆 X／網路上常被推薦的 skill、工具與靈感網站（共 69 筆）。"
   },
   "說明": {
-    "怎麼新增": "在 items 最後面加一筆，欄位照下面；兩個版本（/taste/、/hallmark/）都會自動讀這個檔，不用改畫面程式。",
+    "怎麼新增": "在 items 最後面加一筆，欄位照下面；畫面程式會自動讀這個檔。新增時記得填 score（1–5）和 scoreReason。",
     "type 可填": [
       "skill",
       "靈感網站",
@@ -32,7 +32,9 @@
       "starsDate": "星星是哪天查的（沒有就留空字串）",
       "note": "補充提醒（可留空字串）",
       "image": "卡片小圖的本機路徑（例如 img/01.webp；沒有圖就留空字串，畫面會用類別圖示代替）",
-      "imageKind": "banner（橫幅預覽圖，16:9）或 logo（方形標誌）；沒有圖就留空字串"
+      "imageKind": "banner（橫幅預覽圖，16:9）或 logo（方形標誌）；沒有圖就留空字串",
+      "score": "網站小柏推薦分數，1 到 5 的整數（5 最推薦）。依據：對柏文這種「靜態頁為主、非工程師」的實用度、品質與人氣、和已有工具的重疊程度。",
+      "scoreReason": "給這個分數的一句白話理由（顯示在卡片「更多」裡）。"
     }
   },
   "items": [
@@ -50,7 +52,9 @@
       "starsDate": "2026-12-06",
       "note": "用它的 AI 生圖功能要 Together AI 金鑰（TOGETHER_API_KEY），目前沒開，要開先問柏文。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 5,
+      "scoreReason": "專門拿掉 AI 感、交付前還會自動檢查，剛好適合柏文的新頁面，已經在用。"
     },
     {
       "name": "Taste Skill（design-taste-frontend）",
@@ -66,7 +70,9 @@
       "starsDate": "2026-12-06",
       "note": "複製安裝，不會自動更新。自動檢查用 hermes-box 上的 Node 22。web-design-skills.md 還寫「不裝」，是舊的結論。",
       "image": "img/01.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 4,
+      "scoreReason": "設計方向很強，已安裝；但和 Hallmark 功能有重疊，所以拿來比較版本用。"
     },
     {
       "name": "modern-web-guidance",
@@ -82,7 +88,9 @@
       "starsDate": "2026-12-06",
       "note": "",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 5,
+      "scoreReason": "Chrome 官方出的現代寫法指引，寫出來的網頁更穩、更快，已經在用。"
     },
     {
       "name": "web-perf",
@@ -98,7 +106,9 @@
       "starsDate": "2026-12-06",
       "note": "星星是整個 cloudflare/skills 倉庫的，不是這個 skill 單獨的。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "網頁變慢時能幫忙找原因，對靜態頁不是天天用，但出手就有感。"
     },
     {
       "name": "react-best-practices",
@@ -114,7 +124,9 @@
       "starsDate": "2026-12-06",
       "note": "星星是整個 vercel/vercel-plugin 的。2026-12-06 柏文曾要求移除 Grok Bot 的 Vercel 外掛，這個 skill 現在還能不能用要再確認。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "只有 React 專案才用得到，柏文目前主要是靜態頁。"
     },
     {
       "name": "nextjs-on-cloudflare",
@@ -130,7 +142,9 @@
       "starsDate": "2026-12-06",
       "note": "星星是整個 cloudflare/skills 倉庫的。相關專案 vinext 9,462 顆星。Jebby 在 Jesse 的 Cloudflare 帳號上，沒有柏文明講不要動。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "只有 Jebby 這類 Next.js 專案用得到，而且在 Jesse 的帳號上。"
     },
     {
       "name": "pstack",
@@ -146,7 +160,9 @@
       "starsDate": "",
       "note": "網址和星星沒有可靠來源，所以留空。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "偏通用開發流程、不是專門做網站，有空檔才用。"
     },
     {
       "name": "Impeccable",
@@ -162,7 +178,9 @@
       "starsDate": "2026-12-06",
       "note": "要裝先問柏文。不需要帳號或 API 金鑰。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "能審查和打磨現有頁面，很適合改版；但和 Hallmark 有重疊，還沒裝。"
     },
     {
       "name": "a11y-debugging（無障礙檢查）",
@@ -178,7 +196,9 @@
       "starsDate": "2026-12-06",
       "note": "skill 在這個倉庫的 skills/a11y-debugging，星星是整個倉庫的。會牽涉裝 Chrome DevTools MCP，要先問柏文。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "論文網站或公開工具要檢查無障礙時有用，平常用不到，且要先裝 DevTools MCP。"
     },
     {
       "name": "Diagram Design（說明圖）",
@@ -194,7 +214,9 @@
       "starsDate": "2026-12-06",
       "note": "",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "需要插圖或架構圖時才用，平常的網頁用不到。"
     },
     {
       "name": "UI/UX Pro Max",
@@ -210,7 +232,9 @@
       "starsDate": "2026-12-06",
       "note": "星星是清單裡最多的，但跟 Hallmark 大多重疊，再裝一套容易打架。",
       "image": "img/10.webp",
-      "imageKind": "logo"
+      "imageKind": "logo",
+      "score": 2,
+      "scoreReason": "星星很多，但實測做出的頁面偏普通、容易千篇一律，已決定不裝。"
     },
     {
       "name": "Emil Kowalski 的 Skills",
@@ -226,7 +250,9 @@
       "starsDate": "2026-12-06",
       "note": "",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "動畫和手感細節不錯，但柏文的頁面多是靜態頁，不建議裝。"
     },
     {
       "name": "gemini-frontend-design",
@@ -242,7 +268,9 @@
       "starsDate": "2026-12-06",
       "note": "星星是整個 google-gemini/demolab 倉庫的。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "Google 的版本只能在特定情境用，和已裝的 skill 重疊，不建議裝。"
     },
     {
       "name": "Stitch Skills（含 extract-design-md、enhance-prompt）",
@@ -258,7 +286,9 @@
       "starsDate": "2026-12-06",
       "note": "一定要 Stitch API 金鑰和 MCP；而且「抽別人網站再做一個像的」接近複製，不做。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "綁 Google Stitch 這個產品，柏文用不到，不建議裝。"
     },
     {
       "name": "Jakub 的 Skills",
@@ -274,7 +304,9 @@
       "starsDate": "2026-12-06",
       "note": "",
       "image": "img/14.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "內容和 Emil 的 skill 類似，沒有明顯新東西，不建議裝。"
     },
     {
       "name": "make-interfaces-feel-better",
@@ -290,7 +322,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "拿來學怎麼把介面做得更細緻，只看不裝。"
     },
     {
       "name": "web-interface-guidelines（Vercel）",
@@ -306,7 +340,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "Vercel 的介面檢查清單，當檢查表看就好，只看不裝。"
     },
     {
       "name": "ibelick/skills（extract-taste 等）",
@@ -322,7 +358,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。extract-taste 是把別人網站重建成程式碼，跟「不複製別人網站」衝突，不用。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "有一部分會把別人網站重建成程式碼，和「不複製別人網站」衝突，只讀不用。"
     },
     {
       "name": "Scroll World",
@@ -338,7 +376,9 @@
       "starsDate": "2026-12-03",
       "note": "審查時已約 4 個月沒更新。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 1,
+      "scoreReason": "捲動特效很炫但太複雜，柏文的頁面用不到，不建議裝。"
     },
     {
       "name": "Frontend Slides",
@@ -354,7 +394,9 @@
       "starsDate": "2026-12-03",
       "note": "審查時已約 5 個月沒更新，部署腳本有風險。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "是做簡報不是做網站，不建議裝。"
     },
     {
       "name": "Archify",
@@ -370,7 +412,9 @@
       "starsDate": "2026-12-03",
       "note": "本體很大（約 185 MB），用途不符。",
       "image": "img/20.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "主要畫系統架構圖，柏文平常用不到，不建議裝。"
     },
     {
       "name": "AI Website Cloner",
@@ -386,7 +430,9 @@
       "starsDate": "2026-12-03",
       "note": "有著作權風險。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 1,
+      "scoreReason": "功能就是複製別人的網站，違反「不複製別人網站」，不建議裝。"
     },
     {
       "name": "Refero Styles",
@@ -402,7 +448,9 @@
       "starsDate": "",
       "note": "只拿來找靈感，不復刻別人的網站。",
       "image": "img/22.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 4,
+      "scoreReason": "能看到各種網站的配色、字體、間距，做新頁面前很好用。"
     },
     {
       "name": "CTA Gallery",
@@ -418,7 +466,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/23.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 4,
+      "scoreReason": "專看「行動呼籲按鈕」怎麼做，做活動頁、報名頁特別好用。"
     },
     {
       "name": "Footer Design",
@@ -434,7 +484,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/24.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 4,
+      "scoreReason": "專看頁尾怎麼做，小地方但很實用，也是柏文指定的。"
     },
     {
       "name": "Inspora",
@@ -450,7 +502,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/25.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "精選網站、logo、icon 的靈感庫，內容我還沒細讀。"
     },
     {
       "name": "Uizze",
@@ -466,7 +520,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/26.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "真實畫面、字體搭配的參考，偏 App 介面，靜態頁能用的部分有限。"
     },
     {
       "name": "aiforui.dev/polish",
@@ -482,7 +538,9 @@
       "starsDate": "",
       "note": "只看過圖表上的名稱和網址，內容還沒細讀。",
       "image": "img/27.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "收尾打磨的檢查參考，內容還沒細讀，先留著。"
     },
     {
       "name": "Awesome DESIGN.md",
@@ -498,7 +556,9 @@
       "starsDate": "2026-12-06",
       "note": "不要把別人的品牌規範套到柏文的網站，等於變相複製外觀。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "拿來看 DESIGN.md 長什麼樣就夠了，不要套別人的品牌規範。"
     },
     {
       "name": "Scrolltide",
@@ -514,7 +574,9 @@
       "starsDate": "",
       "note": "要付費（查看時頁面寫終身方案 $299）。",
       "image": "img/29.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "要付費，而且是捲動特效範本，柏文用不到。"
     },
     {
       "name": "Scroll Shaders",
@@ -530,7 +592,9 @@
       "starsDate": "",
       "note": "要付費（查看時頁面寫終身方案 $239）。",
       "image": "img/30.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "要付費的動態背景，柏文用不到。"
     },
     {
       "name": "Atmospheric Glass 範例（Google DESIGN.md）",
@@ -546,7 +610,9 @@
       "starsDate": "",
       "note": "",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "當 DESIGN.md 格式範例看看就好。"
     },
     {
       "name": "Google 響應式設計課程（web.dev/learn/design）",
@@ -562,7 +628,9 @@
       "starsDate": "",
       "note": "",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "Google 官方的響應式設計課，免費又可靠，手機版好不好用靠這些基本功。"
     },
     {
       "name": "Google 在 AI 時代的視覺識別（design.google）",
@@ -578,7 +646,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/33.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "品牌視覺的參考文章，對柏文的網頁幫助不大。"
     },
     {
       "name": "Nano Banana 圖像提示指南",
@@ -594,7 +664,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/34.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "AI 生圖的提示寫法，做封面或插圖時偶爾用。"
     },
     {
       "name": "Veo 3.1 影片提示指南",
@@ -610,7 +682,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/35.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "做影片用的提示指南，不是做網站，偶爾參考。"
     },
     {
       "name": "Claude Code",
@@ -626,7 +700,9 @@
       "starsDate": "",
       "note": "",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 5,
+      "scoreReason": "柏文每天在用的主力工具，網站改動幾乎都靠它。"
     },
     {
       "name": "Codex CLI",
@@ -642,7 +718,9 @@
       "starsDate": "",
       "note": "",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "Claude Code 額度用完時的備援，已經能直接用。"
     },
     {
       "name": "Antigravity CLI（agy）",
@@ -658,7 +736,9 @@
       "starsDate": "",
       "note": "網址沒有可靠來源，所以留空。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "能用 Google 帳號跑 Gemini 模型，目前主要用來看額度。"
     },
     {
       "name": "T3 Code",
@@ -674,7 +754,9 @@
       "starsDate": "",
       "note": "網址沒有可靠來源，所以留空。Lumi 的連線分享約 2026-12-29 失效。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "能在同一個畫面統整多個 AI 工具，偶爾用。"
     },
     {
       "name": "DESIGN.md 格式（Google）",
@@ -690,7 +772,9 @@
       "starsDate": "2026-12-06",
       "note": "只是格式，不要照搬倉庫裡別人的範例。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "把網站設計規則寫成一份檔案，AI 每次都照著做，很實用。"
     },
     {
       "name": "shadcn/ui",
@@ -706,7 +790,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。",
       "image": "img/41.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "React 元件很好用，但柏文多是靜態頁，只有做 Jebby 才用得到。"
     },
     {
       "name": "beautifului.dev",
@@ -722,7 +808,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。只看過圖表上的名稱，內容還沒細讀。",
       "image": "img/42.webp",
-      "imageKind": "logo"
+      "imageKind": "logo",
+      "score": 2,
+      "scoreReason": "React 專案才用得到的區塊庫，內容我還沒細讀。"
     },
     {
       "name": "beui.dev",
@@ -738,7 +826,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。只看過圖表上的名稱，內容還沒細讀。",
       "image": "img/43.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "React 專案才用得到的區塊庫，內容我還沒細讀。"
     },
     {
       "name": "rareui.com",
@@ -754,7 +844,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。2026-12-11 檢查時網站回 429（太多請求），尚未確認內容。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "React 專案才用得到的區塊庫，網站檢查時還沒確認內容。"
     },
     {
       "name": "paneloui.com",
@@ -770,7 +862,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。",
       "image": "img/45.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "偏後台儀表板，柏文主要做的頁面用不到。"
     },
     {
       "name": "affectui.com",
@@ -786,7 +880,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。",
       "image": "img/46.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "偏 AI 產品的 React 畫面，柏文用不到。"
     },
     {
       "name": "transitions.dev",
@@ -802,7 +898,9 @@
       "starsDate": "",
       "note": "還沒裝，只是參考。",
       "image": "img/47.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "想加細緻的按鈕動效時可以看一下。"
     },
     {
       "name": "GitHub Pages",
@@ -818,7 +916,9 @@
       "starsDate": "",
       "note": "目前的 token 沒有 workflow 權限，改不了 .github/workflows。",
       "image": "",
-      "imageKind": ""
+      "imageKind": "",
+      "score": 5,
+      "scoreReason": "柏文的現場工具都放這裡，免費、穩定、網址固定。"
     },
     {
       "name": "Cloudflare Pages",
@@ -834,7 +934,9 @@
       "starsDate": "",
       "note": "",
       "image": "img/49.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 5,
+      "scoreReason": "部落格和投票頁放這裡，免費又快，部署也簡單。"
     },
     {
       "name": "Cloudflare Workers",
@@ -850,7 +952,333 @@
       "starsDate": "",
       "note": "Jebby Dashboard 也跑在 Cloudflare，但是在 Jesse 的帳號上，沒有柏文明講不要動。",
       "image": "img/50.webp",
-      "imageKind": "banner"
+      "imageKind": "banner",
+      "score": 4,
+      "scoreReason": "後端和轉接站用，柏文的投票、報名類功能靠它。"
+    },
+    {
+      "name": "frontend-design（Anthropic 官方）",
+      "type": "skill",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "summary": "Anthropic 官方出的前端設計 skill，叫 AI 先決定一個明確的視覺方向再動手，不做千篇一律的頁面。",
+      "useFor": "做新頁面時，想要比預設更有個性的版面。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @noahelhadedy（992 讚）「The best design skills for Claude Code」https://x.com/noahelhadedy/status/2125845290477306185；下載排行 https://claudemarketplaces.com/best/skills/design-ui（2026-12-10，排第 1）",
+      "stars": 206697,
+      "starsDate": "2026-12-11",
+      "note": "星星是整個 anthropics/skills 倉庫的，不只這一個 skill。和已裝的 Hallmark、Taste Skill 功能重疊，裝之前先比較。",
+      "image": "",
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "最多人用、官方出品又很輕，但和已裝的 Hallmark、Taste Skill 重疊，所以不給滿分。"
+    },
+    {
+      "name": "Vercel agent-skills",
+      "type": "skill",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "summary": "Vercel 官方的 skill 合集，裡面的 web-design-guidelines 會逐行檢查網頁的無障礙和體驗問題。",
+      "useFor": "頁面做完後，叫 AI 照 100 多條規則檢查一遍。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @reijjb「10 GitHub repositories that will put an end to the \"ugly AI-generated screen\" problem」https://x.com/reijjb/status/2128732532854153552",
+      "stars": 35774,
+      "starsDate": "2026-12-11",
+      "note": "清單裡已有 web-interface-guidelines（同一套規則的原始版）。合集中很多是 React／Next.js 用的。",
+      "image": "",
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "檢查規則有用，但合集偏 React、柏文多是靜態頁，而且和已列的 web-interface-guidelines 重複。"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "type": "skill",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "summary": "Google 工程師 Addy Osmani 做的工程 skill 合集，裡面有 frontend-ui-engineering 負責前端寫法。",
+      "useFor": "想讓 AI 寫出比較紮實的前端程式時。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "網頁評測 AgentCraft「Best Claude Skills for UI/UX and Frontend Design」https://agentcraft.dev/en/blog/claude-design-skills-tested/（2026-10-30，列入 8 個測試 skill 之一）",
+      "stars": 123975,
+      "starsDate": "2026-12-11",
+      "note": "偏工程品質，不是視覺設計；星星是整個倉庫的。",
+      "image": "",
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "很多人用，但偏程式品質、不解決好不好看的問題，對靜態頁幫助有限。"
+    },
+    {
+      "name": "huashu-design（花叔設計）",
+      "type": "skill",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "summary": "中文社群很紅的設計 skill，一句話能做出網頁、App 原型、簡報和動畫，還會先給六個方向讓你挑。",
+      "useFor": "想一次比較多種視覺方向，或網頁之外也要做簡報、圖文時。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "網頁評測 Paralect「Top design skills for Claude Code in 2026」https://www.paralect.com/skills/top-design-skills（排第 7，評語：結果最有原創性但也最貴）",
+      "stars": 32065,
+      "starsDate": "2026-12-11",
+      "note": "評測說執行成本偏高；介紹和說明以中文為主。",
+      "image": "",
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "中文友善、方向選項多，但很耗額度，柏文的頁面不一定需要這麼大陣仗。"
+    },
+    {
+      "name": "unslop",
+      "type": "skill",
+      "url": "https://github.com/heydamir/unslop",
+      "summary": "專門把「一看就是 AI 做的」介面（紫色漸層、發光、表情符號標籤）一輪一輪改成有設計感的樣子。",
+      "useFor": "改版舊頁面、拿掉 AI 味。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @harishchouhan「11 free GitHub repos that stop AI agents from building generic-looking websites」https://x.com/harishchouhan/status/2128521248196174301",
+      "stars": 28656,
+      "starsDate": "2026-12-11",
+      "note": "授權是 CC-BY-4.0（要標示出處）。和 Hallmark、Impeccable 的檢查功能重疊。",
+      "image": "",
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "對症下藥改舊頁面很實用，但和已裝的 Hallmark、待評估的 Impeccable 重疊。"
+    },
+    {
+      "name": "MengTo Skills",
+      "type": "skill",
+      "url": "https://github.com/MengTo/Skills",
+      "summary": "設計師 Meng To 做的 106 個網頁設計 skill 合集，其中一個是做得像 Awwwards 得獎站的風格。",
+      "useFor": "想要視覺很搶眼的活動頁或作品集。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @harishchouhan「11 free GitHub repos that stop AI agents from building generic-looking websites」https://x.com/harishchouhan/status/2128521248196174301",
+      "stars": 10007,
+      "starsDate": "2026-12-11",
+      "note": "數量很多，一次全裝會拖慢；要用只挑單一個。",
+      "image": "",
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "有些風格很吸睛，但 106 個太雜，需要先挑單一個才實用。"
+    },
+    {
+      "name": "Refero Skill",
+      "type": "skill",
+      "url": "https://github.com/referodesign/refero_skill",
+      "summary": "先上 Refero 查 15 萬多張真實 App 畫面當參考，再開始設計的 skill。",
+      "useFor": "做新頁面前先找真實案例，不憑空想像。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @noahelhadedy（992 讚）「The best design skills for Claude Code」https://x.com/noahelhadedy/status/2125845290477306185",
+      "stars": 388,
+      "starsDate": "2026-12-11",
+      "note": "要搭配 Refero 的 MCP 才有那些畫面，可能要付費帳號，裝之前先確認費用。",
+      "image": "",
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "和柏文常用的 Refero Styles 同一家，思路對，但可能要付費，星星也少。"
+    },
+    {
+      "name": "UX Pilot frontend-design-skill",
+      "type": "skill",
+      "url": "https://github.com/uxpilot-ai/frontend-design-skill",
+      "summary": "先在 UX Pilot 的畫布上畫出幾個版面讓你選，選好再生成程式碼。",
+      "useFor": "想先看設計稿、挑好再開工的時候。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @LuisAngelSG8LA8「先出设计稿、你挑完再写代码」https://x.com/LuisAngelSG8LA8/status/2126539394672984068",
+      "stars": 212,
+      "starsDate": "2026-12-11",
+      "note": "skill 本身免費，但出稿會用掉 UX Pilot 的額度，要先登入 UX Pilot。",
+      "image": "",
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "想法不錯，但要另外綁 UX Pilot 帳號和額度，星星也很少。"
+    },
+    {
+      "name": "Magic UI",
+      "type": "工具軟體",
+      "url": "https://magicui.design",
+      "summary": "免費的動態元件庫（光暈、打字機、跑馬燈等），複製貼上就能用。",
+      "useFor": "React 專案想加漂亮的動態效果時。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @reijjb「10 GitHub repositories that will put an end to the \"ugly AI-generated screen\" problem」https://x.com/reijjb/status/2128732532854153552；GitHub：https://github.com/magicuidesign/magicui",
+      "stars": 24156,
+      "starsDate": "2026-12-11",
+      "note": "元件是給 React 用的，純靜態頁不能直接貼。",
+      "image": "img/59.webp",
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "很受歡迎，但是 React 元件，柏文的靜態頁用不上。"
+    },
+    {
+      "name": "21st.dev Magic MCP",
+      "type": "工具軟體",
+      "url": "https://github.com/21st-dev/magic-mcp",
+      "summary": "在編輯器裡搜尋一萬多個 React／Tailwind 元件，或叫 AI 生成新介面。",
+      "useFor": "React 專案快速找現成區塊。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @reijjb「10 GitHub repositories that will put an end to the \"ugly AI-generated screen\" problem」https://x.com/reijjb/status/2128732532854153552；官網 https://21st.dev",
+      "stars": 6938,
+      "starsDate": "2026-12-11",
+      "note": "要裝 MCP、要登入，可能涉及額度；README 說這個套件已改名為 21st MCP。",
+      "image": "",
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "只對 React 專案有用，還要裝 MCP 並登入，對靜態頁太重。"
+    },
+    {
+      "name": "SuperDesign",
+      "type": "工具軟體",
+      "url": "https://superdesign.dev",
+      "summary": "開源的 AI 設計助手，在編輯器裡一次出好幾個版本的畫面讓你並排比較。",
+      "useFor": "想先比較多種版面再決定時。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @reijjb「10 GitHub repositories that will put an end to the \"ugly AI-generated screen\" problem」https://x.com/reijjb/status/2128732532854153552；GitHub：https://github.com/superdesigndev/superdesign",
+      "stars": 7677,
+      "starsDate": "2026-12-11",
+      "note": "GitHub 上最近一次更新是 2026-06，比較久沒動，授權標示不明確。",
+      "image": "",
+      "imageKind": "",
+      "score": 2,
+      "scoreReason": "概念好，但已半年沒更新、授權不明，柏文有 Hallmark 和 Taste 比較版本就夠。"
+    },
+    {
+      "name": "ThinkUI",
+      "type": "工具軟體",
+      "url": "https://thinkui.xyz",
+      "summary": "給 AI 查的介面參考庫，有上千張真實畫面和三千多個元件，每筆都能追到出處。",
+      "useFor": "叫 AI 做頁面前，先讓它查真實的設計案例。",
+      "status": "還沒裝待評估",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @Dionisselamii「I turned Claude into a senior designer with these 10 free tools」https://x.com/Dionisselamii/status/2125151037359104090；官網說明 MCP server",
+      "stars": null,
+      "starsDate": "",
+      "note": "要接 MCP；網站數字（1,483 張畫面、3,802 個元件）是貼文寫的，我沒有逐項驗證。",
+      "image": "img/62.webp",
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "能讓 AI 參考真實案例，但柏文已有 Refero、Uizze 這類靈感站，再加 MCP 有點重。"
+    },
+    {
+      "name": "Mobbin",
+      "type": "靈感網站",
+      "url": "https://mobbin.com",
+      "summary": "收集 60 萬張以上真實 App 和網站畫面，可以搜尋和看完整流程。",
+      "useFor": "想看別人的註冊、付款、設定頁怎麼設計。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @imhmxi「Where designers actually go for website inspiration」https://x.com/imhmxi/status/2116154886605651995；另見 @positronx_ https://x.com/positronx_/status/2114001155613466949",
+      "stars": null,
+      "starsDate": "",
+      "note": "完整功能要付費，免費版能看的有限；只拿來找靈感，不復刻。",
+      "image": "img/63.webp",
+      "imageKind": "banner",
+      "score": 4,
+      "scoreReason": "設計師最常提的參考庫，找頁面流程特別快，但完整版要付費。"
+    },
+    {
+      "name": "Awwwards",
+      "type": "靈感網站",
+      "url": "https://www.awwwards.com",
+      "summary": "全球網站設計獎，得獎網站都放在這裡，可以看最前衛的做法。",
+      "useFor": "想找視覺很強、有動畫的靈感。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @positronx_「設計靈感網站清單（含 Awwwards、Godly、Land-book 等）」https://x.com/positronx_/status/2114001155613466949；另見 https://x.com/syedasanaaa/status/2128481729933377761",
+      "stars": null,
+      "starsDate": "",
+      "note": "得獎站多半很炫、很吃效能，不一定適合柏文簡單的頁面。",
+      "image": "",
+      "imageKind": "",
+      "score": 3,
+      "scoreReason": "最有名的設計獎，開眼界很好，但太炫，大多不適合柏文的簡單頁面。"
+    },
+    {
+      "name": "Land-book",
+      "type": "靈感網站",
+      "url": "https://www.land-book.com",
+      "summary": "分類整理好的首頁（landing page）設計集，可以依產業和風格找。",
+      "useFor": "做活動頁、報名頁、首頁時找版面。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @imhmxi「Where designers actually go for website inspiration」https://x.com/imhmxi/status/2116154886605651995；另見 @imananddesigner https://x.com/imananddesigner/status/2120162061254848547",
+      "stars": null,
+      "starsDate": "",
+      "note": "網站有防爬蟲，我用程式檢查時回 403；用瀏覽器看應該可以，我只用另一個網址（www）確認有回應。",
+      "image": "",
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "專門收首頁版面，和柏文做活動頁、報名頁的需求最貼近。"
+    },
+    {
+      "name": "Siteinspire",
+      "type": "靈感網站",
+      "url": "https://www.siteinspire.com",
+      "summary": "編輯精選的網站作品集，風格偏簡潔、排版漂亮。",
+      "useFor": "找簡潔、有質感的版面和字體搭配。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @imhmxi「Where designers actually go for website inspiration」https://x.com/imhmxi/status/2116154886605651995；另見 @imananddesigner https://x.com/imananddesigner/status/2120162061254848547",
+      "stars": null,
+      "starsDate": "",
+      "note": "用程式檢查時被限流（429），我另用閱讀工具確認首頁內容正常。",
+      "image": "",
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "精選制、不氾濫，風格偏簡潔，很適合柏文這種內容型頁面。"
+    },
+    {
+      "name": "Minimal Gallery",
+      "type": "靈感網站",
+      "url": "https://minimal.gallery",
+      "summary": "每天更新的極簡風網站收藏，版面乾淨好看。",
+      "useFor": "想把頁面做得清爽、不花俏時參考。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @imhmxi「Where designers actually go for website inspiration」https://x.com/imhmxi/status/2116154886605651995；另見 @imananddesigner https://x.com/imananddesigner/status/2120162061254848547",
+      "stars": null,
+      "starsDate": "",
+      "note": "",
+      "image": "",
+      "imageKind": "",
+      "score": 4,
+      "scoreReason": "極簡路線和柏文的頁面風格最接近，拿來對照版面很有幫助。"
+    },
+    {
+      "name": "MotionSites",
+      "type": "靈感網站",
+      "url": "https://motionsites.ai",
+      "summary": "1,000 多個動態網站範本和影片背景，做成一段段 prompt，貼給 AI 就能生成。",
+      "useFor": "想要有動畫的首頁或活動頁，直接拿 prompt 起手。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-11",
+      "source": "X 貼文 @rosemoni18（418 讚）「15 FREE AI design resources to 10X your next project」https://x.com/rosemoni18/status/2123348318109790454",
+      "stars": null,
+      "starsDate": "",
+      "note": "部分內容可能要付費（我沒登入確認）；動畫多，要留意手機載入速度。",
+      "image": "img/68.webp",
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "很吸睛但動畫重、容易拖慢手機載入，柏文的頁面多是靜態，只拿來看看。"
     }
   ]
 }

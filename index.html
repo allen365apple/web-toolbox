@@ -1,6 +1,6 @@
-<!-- 最後更新：2026-12-11 04:03（台北時間） -->
+<!-- 最後更新：2026-12-11 04:55（台北時間） -->
 <!-- 誰幫忙的：網站小柏 -->
-<!-- 修改摘要：v3 第二輪：沿用搜尋、篩選與分類跳轉結構，搭配小卡片與手機跳轉列排版。 -->
+<!-- 修改摘要：v5：說明列加上推薦分數圓點的意思；篩選面板新增「排序」。 -->
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -32,7 +32,7 @@
   <header class="top container">
     <div class="top__head">
       <h1>網站資源 Dashboard</h1>
-      <p class="top__lead">柏文收集的做網站資源，哪些在用、哪些只是參考，一張一張小卡排好。</p>
+      <p class="top__lead">柏文收集的做網站資源，哪些在用、哪些只是參考，一張一張小卡排好。卡片右上的圓點數字是網站小柏的推薦分數（1 到 5 分）。</p>
     </div>
     <div class="top__tally" id="tally" hidden>
       <p class="top__total"><span class="top__figure num" id="total-count"></span><span class="top__unit">項資源</span></p>
@@ -67,6 +67,10 @@
         <fieldset class="panel__group">
           <legend>狀態</legend>
           <div class="panel__options" id="opt-status"></div>
+        </fieldset>
+        <fieldset class="panel__group">
+          <legend>排序</legend>
+          <div class="panel__options" id="opt-sort"></div>
         </fieldset>
         <div class="panel__foot">
           <button class="btn btn--quiet" id="panel-clear" type="button">清除篩選</button>

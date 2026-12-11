@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "最後更新": "2026-12-11 04:20（台北時間）",
+    "最後更新": "2026-12-12 03:22（台北時間）",
     "誰幫忙的": "網站小柏",
-    "修改摘要": "v5：每筆加上 score（網站小柏推薦分數 1–5）和 scoreReason；新增 18 筆 X／網路上常被推薦的 skill、工具與靈感網站（共 69 筆）。"
+    "修改摘要": "新增 1 筆靈感網站 Dinggao（dinggao.design，@VaneAILab 製作，分數 3，附卡片圖 img/70.webp），共 70 筆。"
   },
   "說明": {
     "怎麼新增": "在 items 最後面加一筆，欄位照下面；畫面程式會自動讀這個檔。新增時記得填 score（1–5）和 scoreReason。",
@@ -1279,6 +1279,24 @@
       "imageKind": "banner",
       "score": 2,
       "scoreReason": "很吸睛但動畫重、容易拖慢手機載入，柏文的頁面多是靜態，只拿來看看。"
+    },
+    {
+      "name": "Dinggao（dinggao.design）",
+      "type": "靈感網站",
+      "url": "https://dinggao.design/library?category=app",
+      "summary": "@VaneAILab 做的互動與動效 UI 範例庫，可以點開實際操作、看按壓和滑動的手感；部分免費，另有 Pro 方案。",
+      "useFor": "參考按鈕、開關、滑桿等互動和動效的手感。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-12",
+      "source": "@VaneAILab 的 X 文章 https://x.com/VaneAILab/status/2130953227210572166 ，柏文 2026-12-12 同意加入",
+      "stars": null,
+      "starsDate": "",
+      "note": "2026-12-12 查看：共 176 個範例，12 個免費（MIT）、164 個 Pro；偏手機 App 和液態玻璃、發光類效果，只參考互動手感，不照抄視覺。",
+      "image": "img/70.webp",
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "互動和動效的實體手感參考價值高，但偏手機 App，而且多數範例要買 Pro 才看得到完整內容。"
     }
   ]
 }

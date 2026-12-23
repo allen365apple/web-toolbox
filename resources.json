@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "最後更新": "2026-12-23 21:41（台北時間）",
+    "最後更新": "2026-12-24 00:57（台北時間）",
     "誰幫忙的": "網站小柏",
-    "修改摘要": "新增 11 筆開源前端工具（Tailwind CSS、Lucide、Fontsource、Motion、Embla Carousel、dnd kit、Sonner、Recharts、Storybook、axe-core、Playwright，來源 @lwssfxhj X 貼文，另 6 項已收錄不重複，附卡片圖 img/77.webp–img/87.webp），共 87 筆。"
+    "修改摘要": "更新既有第 57 筆 MengTo Skills（從 106 個擴充至 310 個 MIT 開源 skill、更新 GitHub 星星數至 13,544、補充 @wuyi_ai 來源並補上卡片預覽圖 img/57.webp），總數維持 87 筆。"
   },
   "說明": {
     "怎麼新增": "在 items 最後面加一筆，欄位照下面；畫面程式會自動讀這個檔。新增時記得填 score（1–5）和 scoreReason。",
@@ -1050,19 +1050,19 @@
       "name": "MengTo Skills",
       "type": "skill",
       "url": "https://github.com/MengTo/Skills",
-      "summary": "設計師 Meng To 做的 106 個網頁設計 skill 合集，其中一個是做得像 Awwwards 得獎站的風格。",
-      "useFor": "想要視覺很搶眼的活動頁或作品集。",
+      "summary": "DesignCode 創辦人 Meng To 開源的 310 個設計與互動 skill 合集（涵蓋網頁設計 117、遊戲 52、3D 渲染 51 等 12 大類），含玻璃雨滴、水墨顯影、粒子消散等效果。",
+      "useFor": "想要視覺搶眼的活動頁、互動式 3D 展示或特色元件效果時，單挑個別 SKILL.md 參考。",
       "status": "還沒裝待評估",
       "installedAt": "",
       "addedAt": "2026-12-11",
-      "source": "X 貼文 @harishchouhan「11 free GitHub repos that stop AI agents from building generic-looking websites」https://x.com/harishchouhan/status/2128521248196174301",
-      "stars": 10007,
-      "starsDate": "2026-12-11",
-      "note": "數量很多，一次全裝會拖慢；要用只挑單一個。",
-      "image": "",
-      "imageKind": "",
+      "source": "X 貼文 @harishchouhan「11 free GitHub repos that stop AI agents from building generic-looking websites」https://x.com/harishchouhan/status/2128521248196174301 ；2026-12-24 補充：X 貼文 @wuyi_ai https://x.com/wuyi_ai/status/2135654895487451462",
+      "stars": 13544,
+      "starsDate": "2026-12-24",
+      "note": "MIT 開源免費可商用；已從原本 106 個擴充到 310 個（含網頁、遊戲、3D、剪輯、插畫，部分附展示頁 threeui.com 與提示詞），支援 Claude Code／Codex／Cursor。切勿一次全裝以免拖慢，需要哪個效果再單挑該資料夾的 SKILL.md，並留意避開過度炫技或黑名單風格。",
+      "image": "img/57.webp",
+      "imageKind": "banner",
       "score": 3,
-      "scoreReason": "有些風格很吸睛，但 106 個太雜，需要先挑單一個才實用。"
+      "scoreReason": "310 個 MIT 開源 skill 規模大且有視覺亮點，但多數偏重 3D、遊戲與華麗特效，需要時單挑 1 個參考即可，不建議整包安裝。"
     },
     {
       "name": "Refero Skill",

@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "最後更新": "2026-12-26 04:15（台北時間）",
+    "最後更新": "2026-12-27 04:03（台北時間）",
     "誰幫忙的": "網站小柏",
-    "修改摘要": "新增 6 套官方設計規範（Apple HIG、Material 3、Fluent 2、Carbon、Atlassian、Ant Design）與卡片預覽圖，總數 93 筆。"
+    "修改摘要": "新增 Liquid Glass Design Spec 與卡片預覽圖，總數 94 筆。"
   },
   "說明": {
     "怎麼新增": "在 items 最後面加一筆，欄位照下面；畫面程式會自動讀這個檔。新增時記得填 score（1–5）和 scoreReason。",
@@ -1711,6 +1711,24 @@
       "imageKind": "logo",
       "score": 3,
       "scoreReason": "後台版面很成熟，但要用元件得是 React 專案。"
+    },
+    {
+      "name": "Liquid Glass Design Spec",
+      "type": "靈感網站",
+      "url": "https://github.com/Duoasa/Liquid-Glass-Design-Spec",
+      "summary": "產品設計師整理的「液態玻璃」介面規格：材質、圓角、間距、動畫參數，讓 AI 做的畫面不那麼有 AI 味。",
+      "useFor": "做 Mac App 介面時照著用；做網頁可借觀念：同一層資訊放平面、少卡片框線、用留白分組。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-27",
+      "source": "X 貼文 @double_asa https://x.com/double_asa/status/2136793813272162596；GitHub：https://github.com/Duoasa/Liquid-Glass-Design-Spec",
+      "stars": 220,
+      "starsDate": "2026-12-27",
+      "note": "MIT 開源；主要給 macOS 26 以上的原生 App，網頁附錄僅供探索。內附的 skill 只收錄、沒安裝。",
+      "image": "img/94.webp",
+      "imageKind": "banner",
+      "score": 2,
+      "scoreReason": "整理版面的觀念很實用，但參數是給 Mac App 的，深色光暈也和網頁設計規範衝突。"
     }
   ]
 }

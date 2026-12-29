@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "最後更新": "2026-12-27 04:06（台北時間）",
+    "最後更新": "2026-12-30 01:42（台北時間）",
     "誰幫忙的": "網站小柏",
-    "修改摘要": "新增 halfxai UI 與卡片預覽圖，總數 95 筆。"
+    "修改摘要": "新增 Dinggao AI 介面動效 6 款與卡片預覽圖，更新 Dinggao 範例數量，總數 96 筆。"
   },
   "說明": {
     "怎麼新增": "在 items 最後面加一筆，欄位照下面；畫面程式會自動讀這個檔。新增時記得填 score（1–5）和 scoreReason。",
@@ -1292,7 +1292,7 @@
       "source": "@VaneAILab 的 X 文章 https://x.com/VaneAILab/status/2130953227210572166 ，柏文 2026-12-12 同意加入",
       "stars": null,
       "starsDate": "",
-      "note": "2026-12-12 查看：共 176 個範例，12 個免費（MIT）、164 個 Pro；偏手機 App 和液態玻璃、發光類效果，只參考互動手感，不照抄視覺。",
+      "note": "2026-12-30 查看：共 560 個範例，23 個免費、537 個要 Pro；偏手機 App 和液態玻璃、發光類效果，只參考互動手感，不照抄視覺。",
       "image": "img/70.webp",
       "imageKind": "banner",
       "score": 3,
@@ -1747,6 +1747,24 @@
       "imageKind": "banner",
       "score": 4,
       "scoreReason": "純原生寫法最適合靜態頁，淺色加單一藍色很克制；但是新的個人專案，元件還沒逐一實測。"
+    },
+    {
+      "name": "Dinggao AI 介面動效 6 款",
+      "type": "靈感網站",
+      "url": "https://dinggao.design/library?category=motion&tag=AI+UX",
+      "summary": "AI 產品天天用到的 6 個互動：聊天輸入框、即時語音球、深度思考摺疊、模型切換、AI 生圖顯影、劃詞潤色條。",
+      "useFor": "做 AI 聊天、語音或改稿類工具時，參考這些地方該怎麼動。",
+      "status": "參考用",
+      "installedAt": "",
+      "addedAt": "2026-12-30",
+      "source": "X 貼文 @VaneAILab https://x.com/VaneAILab/status/2137808741416509533",
+      "stars": null,
+      "starsDate": "",
+      "note": "連結是 Dinggao 的「AI UX」分類（13 款），不是剛好這 6 款；看到的範例都要 Pro（$49 買斷或每月 $9）。發光、玻璃效果只參考手感。",
+      "image": "img/96.webp",
+      "imageKind": "banner",
+      "score": 3,
+      "scoreReason": "挑的都是 AI 產品很實際的互動；但範例要付費，視覺效果也偏花。"
     }
   ]
 }
